@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Raja Sai Pranav: open source</title>
+<style>
+:root{--bg:#f3f6f5;--panel:#fff;--ink:#14211f;--dim:#536562;--line:#d5dfdc;--wrote:#0b6e5f;--merged:#7a3db8;--reviewed:#a65a00;--co:#2b62b5}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable}html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Avenir Next",Avenir,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--wrote);outline-offset:2px}
+main{max-width:1440px;margin:0 auto;padding:30px 32px 70px}
+header{display:flex;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:24px}
+h1{font-size:30px;line-height:1.15;margin:0}
+.re{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:1px 10px;font-size:14px;margin-left:8px}
+.asof{color:var(--dim);font-size:15px;margin-top:4px}
+.nums{display:flex;gap:34px;margin-left:auto;flex-wrap:wrap}
+.nums b{display:block;font-size:38px;line-height:1;font-variant-numeric:tabular-nums}
+.nums div{font-size:15px;color:var(--dim)}
+.w b{color:var(--wrote)}.m b{color:var(--merged)}.r b{color:var(--reviewed)}.c b{color:var(--co)}
+.road{display:grid;grid-template-columns:repeat(5,1fr);position:relative;margin-bottom:8px}
+.road a{position:relative;padding:28px 18px 8px 0;border-top:3px solid var(--wrote)}
+.road a::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--wrote)}
+.road a:hover::before{background:var(--wrote)}a:hover .t{text-decoration:underline}
+.road .d{color:var(--wrote);font-weight:700;font-size:15px}.road .t{display:block;font-weight:700;font-size:18px;line-height:1.25;margin:2px 0}
+.road small{font-size:15px;color:var(--dim)}
+h2{font-size:21px;margin:34px 0 12px}
+h2 small{font-weight:400;font-size:15px;color:var(--dim);margin-left:10px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--wrote);transform:translateY(-2px)}
+.card h3{margin:0;font-size:20px}.card p{margin:2px 0 10px;color:var(--dim);font-size:15px}
+.stat{display:flex;gap:4px 14px;font-size:15px;flex-wrap:wrap}.stat b{font-size:19px;font-variant-numeric:tabular-nums}
+svg.sp{display:block;width:100%;height:34px;margin-bottom:8px}
+dialog{margin:0 0 0 auto;width:min(820px,94vw);height:100vh;max-height:100vh;border:0;padding:0;background:var(--panel);color:var(--ink);box-shadow:-12px 0 40px #0003;overflow:hidden;outline:0}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#14211f55}
+dialog[open]{animation:in .18s ease-out}@keyframes in{from{transform:translateX(30px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.top{position:relative;padding:20px 28px 12px;border-bottom:1px solid var(--line)}
+.top h2{margin:0;font-size:26px}.top p{margin:2px 0 10px;color:var(--dim)}
+.x{position:absolute;right:20px;top:18px;border:1px solid var(--line);background:none;border-radius:6px;padding:4px 12px;font-size:15px}
+.hop{display:flex;gap:7px;margin-bottom:10px}.hop button{border:1px solid var(--line);background:none;border-radius:6px;padding:2px 10px;font-size:14px}
+.filt{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+.filt button{border:1px solid var(--line);background:none;border-radius:6px;padding:4px 11px;font-size:15px}
+.filt button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.find{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:6px;padding:7px 12px}
+#list{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 28px 50px}
+.mon{font-weight:700;margin:20px 0 4px}
+.ev{display:grid;grid-template-columns:60px 92px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);align-items:baseline}
+.note{display:block;font-size:15px;margin:3px 0}
+.note span{display:block}
+.ev:hover{background:var(--bg)}
+.ev .d,.ev em{color:var(--dim);font-size:15px;font-style:normal}.ev em{display:block}
+.k{font-size:15px;font-weight:600}.k.wrote,.k.landed,.k.pr{color:var(--wrote)}.k.merged{color:var(--merged)}.k.reviewed,.k.commented{color:var(--reviewed)}.k.coauthored,.k.inreview,.k.prcommit{color:var(--co)}.k.closed,.k.issue{color:var(--dim)}
+@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}.road{grid-template-columns:1fr 1fr}.nums{margin-left:0}}
+@media(max-width:600px){.grid,.road{grid-template-columns:1fr}main{padding:20px 16px}}
+</style></head><body>
+<main id="app"></main>
+<dialog id="dlg" aria-labelledby="dh" tabindex="-1"><div class="top" id="top"></div><div id="list"></div></dialog>
+<script>
+const D=/*DATA*/null;
+let open='',f='main',q='';
+const LINE={"pgmoneta": "Backup and restore for PostgreSQL. I'm a committer; fixed silent data loss in incremental backups.", "postgres": "The database itself. My fixes cover btree_gist overflow, incremental backup, dblink and pg_basebackup.", "pgexporter": "PostgreSQL metrics for Prometheus. I'm a committer: I write fixes, review and merge.", "pgagroal": "Connection pooler for PostgreSQL. I'm a committer: I write fixes, review and merge.", "pgvictoria": "PostgreSQL tuning advisor. I hardened its C code: bounds checks, frees and allocations.", "mnemosyne-systems": "cisys (CI system), billetsys (ticketing), orangu (AI platform). Features and fixes, plus merges.", "OSGeo": "GRASS GIS, geospatial analysis. Fixed buffer and index overflows in its C libraries.", "gnuradio": "Software-defined radio toolkit. Fixed flaky tests and added a check for empty symbol tables.", "GStreamer": "Media framework for audio and video. Hardened parsing of untrusted network packets.", "JabRef": "Reference manager in Java. Repaired tests that broke when outside services changed.", "kubernetes": "Kubernetes documentation. Fixed broken feature-gate links.", "fluxcd": "GitOps tool for Kubernetes. Small cleanup and docs fixes.", "interviewstreet": "HackerRank's hiring-agent. PRs in review for resume scoring, caching and hidden-text injection.", "vitessio": "Scales MySQL by sharding. Fixing query results that differ from real MySQL; in review.", "etcd-io": "The key-value store behind Kubernetes. Fixes in review, such as the prefix range end in namespaces.", "IvorySQL": "Oracle-compatible PostgreSQL. PRs in review, plus reviews of others.", "bitcoin": "Bitcoin Core. PRs opened, and testing and comments on other people's changes.", "openMF": "Mifos banking software. Deployment fixes in review: Helm version, macOS permissions, docs links.", "sktime": "Time-series machine learning in Python. Bug fixes in review.", "ollama": "Runs LLMs locally. One PR in review, on quoting in Modelfiles.", "kyverno": "Kubernetes policy engine. Proposed contributor tooling and docs; PRs closed unmerged.", "pymc-devs": "Bayesian modelling in Python. Two PRs, closed unmerged.", "root-project": "CERN's ROOT framework. One docs link fix, PR closed unmerged.", "pgopr": "PostgreSQL operator for Kubernetes. One PR in review, on config-file errors."};D.orgs.forEach(o=>o.what=LINE[o.name]||o.what);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const day=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const sum=k=>D.orgs.reduce((a,o)=>a+o[k],0);
+const NAME={interviewstreet:'HackerRank',postgres:'PostgreSQL',vitessio:'Vitess','etcd-io':'etcd',openMF:'Mifos',OSGeo:'GRASS GIS'};
+const nm=o=>NAME[o]||o;
+const LABEL={wrote:'Commit',coauthored:'Co-wrote',merged:'Merged',reviewed:'Reviewed',inreview:'In review',prcommit:'PR commit',pr:'PR merged',landed:'Landed',closed:'PR closed',issue:'Issue',commented:'Commented'};
+const MAIN=['wrote','coauthored','merged','reviewed','inreview'];
+const spark=o=>{const m=Math.max(...o.weeks,1);return `<svg class="sp" viewBox="0 0 ${o.weeks.length*10} 34" preserveAspectRatio="none" role="img" aria-label="Commits per week since 17 August">${o.weeks.map((n,i)=>`<rect x="${i*10}" y="${33-n/m*32}" width="8" height="${n/m*32+1}" fill="${n?'#0b6e5f':'#d5dfdc'}"/>`).join('')}</svg>`};
+const S=[['wrote','w','commits'],['coauthored','c','co-wrote'],['co','c','co-wrote'],['merged','m','merged'],['reviewed','r','reviewed'],['inreview','c','in review'],['issue','','issues'],['commented','r','comments']];
+const stat=o=>`<div class="stat">${S.filter(([k])=>o[k]).map(([k,c,l])=>`<span class="${c}"><b>${o[k]}</b> ${l}</span>`).join('')}</div>`;
+const card=o=>`<button class="card" data-org="${o.name}"><h3>${nm(o.name)}</h3><p>${o.what}</p>${o.wrote?spark(o):''}${stat(o)}</button>`;
+const PG=['pgmoneta','postgres','pgexporter','pgagroal','pgvictoria','mnemosyne-systems','pgopr'];
+function page(){
+  const pg=D.orgs.filter(o=>PG.includes(o.name)&&o.wrote);
+  const other=D.orgs.filter(o=>!PG.includes(o.name)&&o.wrote);
+  const rev=D.orgs.filter(o=>!o.wrote).sort((a,b)=>(b.name==='interviewstreet')-(a.name==='interviewstreet')||b.inreview-a.inreview||b.commented-a.commented);
+  const first=(org,k)=>D.items.filter(i=>i.org===org&&i.kind===k).at(-1);
+  const road=[[D.items.filter(i=>i.kind==='wrote').at(-1),'First commit lands'],[first('pgmoneta','wrote'),'First pgmoneta commit'],[first('postgres','wrote'),'First PostgreSQL commit'],[D.items.find(i=>i.ref==='c1dd701fb5'),'Tom Lane commits my btree_gist fix'],[D.items.filter(i=>i.kind==='merged').at(-1),'First merge as committer']];
+  const sec=(t,s,l)=>l.length?`<h2>${t}<small>${s}</small></h2><div class="grid">${l.map(card).join('')}</div>`:'';
+  $('#app').innerHTML=`<header><div><h1>Raja Sai Pranav: open source</h1><div class="asof">Live from GitHub, as of @ASOF@ <button class="re" data-re>Refresh</button> <span id="st" role="status"></span></div></div><div class="nums"><div class="w"><b>${sum('wrote')}</b>commits on main</div><div class="m"><b>${sum('merged')}</b>merged for others</div><div class="r"><b>${sum('reviewed')}</b>more reviewed</div><div class="c"><b>${sum('inreview')}</b>PRs in review</div></div></header>
+<nav class="road" aria-label="Journey">${road.filter(([i])=>i).map(([i,t])=>`<a href="${i.url}" target="_blank" rel="noopener"><span class="d">${day(i.day)}</span><span class="t">${t}</span><small>${nm(i.org)}</small></a>`).join('')}</nav>`
+  +sec('PostgreSQL and its tools','commits on main',pg)+sec('Other projects','commits on main',other)+sec('In progress','open PRs, issues and reviews',rev);
+}
+function panel(){
+  const o=D.orgs.find(x=>x.name===open),all=D.items.filter(i=>i.org===open);
+  const has=k=>all.some(i=>i.kind===k);
+  const tabs=[['main','Highlights'],['all','Everything'],...Object.keys(LABEL).filter(has).map(k=>[k,LABEL[k]])];
+  $('#top').innerHTML=`<button class="x" data-x>Close (Esc)</button><div class="hop"><button data-hop="-1" aria-label="Previous project">← Previous</button><button data-hop="1" aria-label="Next project">Next →</button></div><h2 id="dh">${nm(o.name)}</h2><p>${o.what}</p>${stat(o)}<div class="filt">${tabs.map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===f}">${l} ${all.filter(i=>inTab(i,k)).length}</button>`).join('')}</div><input class="find" type="search" placeholder="Search titles, numbers or people (press /)" aria-label="Search" value="${esc(q)}">`;
+  list();
+}
+function inTab(i,k){return k==='all'||(k==='main'?MAIN.includes(i.kind):i.kind===k)}
+function list(){
+  const its=D.items.filter(i=>i.org===open&&inTab(i,f)&&(i.title+' '+i.ref+' '+i.who+' '+(i.note||'')+' '+(i.size||'')+' '+(i.x||[]).join(' ')).toLowerCase().includes(q.toLowerCase()));
+  let h='',m='';
+  for(const i of its){const mm=new Date(i.day+'T00:00').toLocaleDateString('en-GB',{month:'long'});
+    if(mm!==m){m=mm;h+=`<div class="mon">${m}</div>`}
+    h+=`<a class="ev" href="${i.url}" target="_blank" rel="noopener"><span class="d">${day(i.day)}</span><span class="k ${i.kind}">${LABEL[i.kind]}</span><span><span class="t">${esc(i.title)}</span>${i.x?`<span class="note">${['Problem',['merged','reviewed'].includes(i.kind)?'The change':'What I did','Why it matters'].map((l,n)=>`<span><b>${l}:</b> ${esc(i.x[n])}</span>`).join('')}</span>`:i.note?`<span class="note">${esc(i.note)}</span>`:''}<em>${esc([i.ref,i.who,i.size].filter(Boolean).join(' · '))}</em></span></a>`}
+  $('#list').scrollTop=0;
+  $('#list').innerHTML=h||'<p>Nothing matches. Clear the search or pick Everything.</p>';
+}
+function show(n){
+  const o=D.orgs.find(x=>x.name===n);if(!o){if(dlg.open)dlg.close();return}
+  open=n;q='';f=D.items.some(i=>i.org===n&&MAIN.includes(i.kind))?'main':'all';panel();
+  if(!dlg.open){dlg.showModal();dlg.focus()}
+}
+const order=()=>[...document.querySelectorAll('[data-org]')].map(c=>c.dataset.org);
+function hop(d){const l=order();location.replace('#'+l[(l.indexOf(open)+d+l.length)%l.length])}
+dlg.addEventListener('close',()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search);$(`[data-org="${open}"]`)?.focus({preventScroll:true})});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+let downOutside=false;
+const outside=e=>e.target===dlg&&e.clientX<dlg.getBoundingClientRect().left;
+document.addEventListener('pointerdown',e=>downOutside=outside(e));
+document.addEventListener('click',e=>{
+  if((downOutside&&outside(e))||e.target.closest('[data-x]'))return dlg.close();
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.org)location.hash=b.dataset.org;
+  else if(b.dataset.hop){hop(+b.dataset.hop);$(`[data-hop="${b.dataset.hop}"]`).focus()}
+  else if(b.dataset.f){f=b.dataset.f;panel();$(`[data-f="${f}"]`).focus()}});
+document.addEventListener('keydown',e=>{
+  if(!dlg.open||e.target.matches('input')||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='/'){e.preventDefault();$('.find').focus()}
+  else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();hop(e.key==='ArrowRight'?1:-1);dlg.focus()}});
+document.addEventListener('input',e=>{if(e.target.matches('.find')){q=e.target.value;list()}});
+page();show(location.hash.slice(1));
+const LOADED=/*VERSION*/0,STATIC=/*STATIC*/false;
+async function status(start){
+  const s=await (await fetch(start?'/refresh':'/status',{method:start?'POST':'GET'})).json();
+  const el=$('#st');
+  if(s.busy){el.textContent='Updating…';setTimeout(status,3000)}
+  else if(s.version!==LOADED){el.innerHTML='<button class="re" data-reload>New data: reload</button>'}
+  else el.textContent=s.error?'GitHub unreachable, showing saved data':'';
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-re]'))status(true);if(e.target.closest('[data-reload]'))location.reload()});
+if(STATIC)$('[data-re]').remove();else status();
+</script></body></html>

@@ -1,0 +1,2147 @@
+{
+"2d42e3fb2f": [
+"When a standby server is promoted, the background process that summarizes WAL could crash on an internal assertion.",
+"Co-wrote the fix: removed the wrong assertion. The loop already carries on correctly on the new timeline.",
+"A promotion, which happens during failover, should never trip a crash."
+],
+"92affd60ad": [
+"After promoting a standby, an incremental backup could miss changes, so restoring it gave old data.",
+"Co-wrote the fix: only summarize WAL that has actually been replayed, not everything received.",
+"Silent stale data in a restored backup."
+],
+"2e66cb5bdf": [
+"My first overflow fix reported some distances as infinite although the two intervals were close.",
+"Follow-up: work out an equivalent finite interval, and use infinity only when none is large enough.",
+"The <-> operator now agrees with index sort order. This is my own regression that I fixed."
+],
+"f4849f2915": [
+"A path of exactly the maximum length passed the check and left no room for the string terminator.",
+"Fixed the off-by-one in the -T tablespace mapping check (pg_basebackup and pg_combinebackup).",
+"Later code could read past the end of the memory."
+],
+"dc60252d0b": [
+"When an incremental backup failed because WAL summaries were missing, the error did not say what to do.",
+"Added a hint: base it on a more recent backup, or take a new full backup.",
+"The user can recover without guessing."
+],
+"cc6fb7a117": [
+"Running COPY through dblink() looped forever at 100% CPU, and cancelling did not stop it.",
+"Made both loops stop when they see a COPY result.",
+"One query could hang a database backend."
+],
+"32afcc29df": [
+"pg_restore had unnecessary empty-string checks in option parsing, unlike pg_dump.",
+"Co-authored the cleanup that removed them.",
+"Consistency; an empty --format is now rejected like in pg_dump."
+],
+"c1dd701fb5": [
+"Sorting by distance on intervals failed with an overflow error.",
+"Did the subtraction and absolute value by hand, safely. I also found a second overflow in negation.",
+"A valid query should not error. Committed by Tom Lane."
+],
+"e87b024bfb": [
+"pg_receivewal could accept a truncated or corrupt LZ4 WAL file as complete.",
+"Check that the compressed frame is complete, and skip the file if not.",
+"Streaming restarts from the right place, and damage is noticed early."
+],
+"f5ead25982": [
+"The docs did not say how planner settings affect CLUSTER and REPACK.",
+"Documented the rules for choosing an index scan or a sort.",
+"Users can avoid an unwanted sort."
+],
+"927939e924": [
+"CLUSTER could sort, using temporary disk, even when sorting was switched off.",
+"Compare the disabled-path counts before the costs, so the settings are obeyed.",
+"The user's setting now works and avoids unexpected disk use."
+],
+"a0276831ad": [
+"The docs said pg_combinebackup reads connection settings, but it never connects to a server.",
+"Removed the wrong paragraph.",
+"Stops users being misled."
+],
+"7e9b2957d9": [
+"The --sync-method docs were copied from pg_basebackup and did not fit this tool.",
+"Reworded them and named the output directory as what gets synced.",
+"Avoids confusing input backups with the output."
+],
+"316861101e": [
+"After a failover, an incremental backup could build on a backup from the abandoned history.",
+"Reject it if the old backup's WAL goes past the point where the timeline switched.",
+"Prevents a corrupt backup that still starts and looks fine."
+],
+"hiring-agent#487": [
+"The overall score used the maximum the AI model returned (usually 100), not the role's weights.",
+"Score each category against its weight from role.json.",
+"Candidates were totalled out of the wrong number and weights were ignored."
+],
+"hiring-agent#486": [
+"The cache was keyed on the file name, so two files called resume.pdf shared one entry.",
+"Key the cache on a hash of the file's contents.",
+"One candidate could be scored with another person's resume and GitHub data."
+],
+"hiring-agent#485": [
+"If the model returned points and rank that disagreed, the whole evaluation crashed.",
+"Treat that item as zero points instead of raising an error.",
+"The candidate still gets a score."
+],
+"hiring-agent#453": [
+"A candidate's GitHub bio or repo text could fake the section markers the scoring prompt looks for.",
+"Neutralise those markers in candidate-controlled text.",
+"Stops a candidate injecting fake data into their own score."
+],
+"hiring-agent#450": [
+"Text in a PDF coloured like the background is invisible to people but still sent to the model.",
+"Drop text whose colour matches its background.",
+"Stops hidden instructions or fake experience in a resume."
+],
+"pgvictoria#118": [
+"On macOS the test program failed to build because it asked for a library (rt) that does not exist there.",
+"Link that library only where it exists.",
+"Developers on macOS can build and run the 55 tests."
+],
+"pgagroal#1189": [
+"The admin tool read the users file into 128-byte buffers, so a long line was split and written back broken.",
+"Use the same line size as the server.",
+"Deleting or editing one user no longer corrupts the file."
+],
+"pgmoneta#1927": [
+"The admin tool read the users file into 128-byte buffers, so a long line was split and written back broken.",
+"Use the same line size as the server.",
+"Deleting or editing one user no longer corrupts the file."
+],
+"pgexporter#752": [
+"After a failed decompression the memory was freed but the pointer kept, so it was freed a second time.",
+"Set the pointer to NULL after every free.",
+"A corrupt message could cause a double free."
+],
+"pgagroal#1161": [
+"Text decompressed from bzip2 had no terminating zero, yet was parsed as a C string.",
+"Add the terminator, with a round-trip test.",
+"Stops reading past the end of the memory."
+],
+"f36273e4eb": [
+"IPv4 access rules did not compare the full network prefix.",
+"Compare addresses using the netmask.",
+"Access rules decide who may connect, so they must match exactly."
+],
+"eb147dbd16": [
+"Migrating a pgBackRest repository with zstd files failed: they end in .zst and only .zstd was accepted.",
+"Accept .zst too, and log unknown suffixes.",
+"Users can migrate their existing backups."
+],
+"66bf6aac76": [
+"A date far outside PostgreSQL's range made two API calls answer with a server error.",
+"Reject years outside 1 to 9999 with a bad-request error.",
+"Bad input should not look like a server failure."
+],
+"29a48efa88": [
+"Contributor list update.",
+"Added my name to the project's AUTHORS file.",
+"Housekeeping, not a code change."
+],
+"a143d0f0b1": [
+"Azure restore errors used the same numbers as job errors.",
+"Moved them to their own number range.",
+"A client can now tell the two failures apart."
+],
+"602132eb1e": [
+"Importing tickets from CSV ignored the time-zone offset in the creation date.",
+"Convert the time into the server's time zone.",
+"Imported tickets show the correct time."
+],
+"3b54886113": [
+"A model file header with a huge tensor shape overflowed the size calculation.",
+"Use checked multiplication and return a normal error.",
+"A bad file could crash the program or be wrongly accepted."
+],
+"pgmoneta#1792": [
+"A Unix socket path that was too long got cut off, and the wrong path was created and permissions changed.",
+"Refuse paths that do not fit, with a test.",
+"Avoids changing permissions on the wrong directory."
+],
+"pgexporter#727": [
+"A Unix socket path that was too long got cut off, and the wrong path was created and permissions changed.",
+"Refuse paths that do not fit, with a test.",
+"Avoids changing permissions on the wrong directory."
+],
+"pgmoneta_mcp#253": [
+"The backup list showed WAL size as a raw number.",
+"Show it in human-readable units.",
+"Easier to read for whoever asks the assistant."
+],
+"pgvictoria#114": [
+"The text report printed a memory setting with the wrong unit.",
+"Use that setting's own unit, as the other report formats do.",
+"A wrong unit gives wrong tuning advice."
+],
+"pgvictoria#112": [
+"Suggestions printed KB, which PostgreSQL does not accept as the unit name.",
+"Print kB, and add a test.",
+"The suggested values can be used as they are."
+],
+"pgopr#85": [
+"A broken config file was silently replaced by default settings.",
+"Log the error and exit; a missing file still uses defaults.",
+"The operator never runs with settings you did not intend."
+],
+"pgmoneta_ext#48": [
+"A failed file read returned partial data without any error.",
+"Check for the read error after the loop.",
+"A backup tool must not treat half a file as complete."
+],
+"pgmoneta_mcp#251": [
+"CI ran only the library tests, so tests in three programs never ran.",
+"Run the program tests as well.",
+"Broken code could have passed CI."
+],
+"pgmoneta_mcp#250": [
+"The setup command wrote a setting under the wrong name, so your value was ignored.",
+"Write the correct name.",
+"The limit you type is the limit that is used."
+],
+"7c271ec3d0": [
+"A message length read from the network was used without any check.",
+"Validate it against the remaining bytes and check the allocations.",
+"A crafted message could hang or crash the connection pooler."
+],
+"vitess#22187": [
+"Vitess returned NULL for regexp calls where MySQL first rejects a bad argument.",
+"Check the return option and match type before NULL, as MySQL does.",
+"Queries should behave the same as on real MySQL."
+],
+"vitess#22186": [
+"Vitess evaluated every branch of CASE and COALESCE, so an unused branch could fail the query.",
+"Evaluate only what MySQL would evaluate.",
+"Valid queries stop failing."
+],
+"0f5ee41d9a": [
+"Long client-supplied names overflowed fixed-size fields.",
+"Added a bounded copy and used it for name, user and database.",
+"A client could overwrite memory in the pooler."
+],
+"bbfa026ca3": [
+"Parsing a network statistics packet could read past its end.",
+"Check that each block fits before reading it, with a test.",
+"Packets come from untrusted senders."
+],
+"pgvictoria#104": [
+"Field lengths in a database reply were not checked.",
+"Check every length, and free partial results on error.",
+"A malformed reply could crash the tool."
+],
+"etcd#22952": [
+"For some key prefixes the range end was computed wrongly and included a key outside the namespace.",
+"Drop the trailing 0xff bytes when computing the end.",
+"Namespaces are meant to isolate keys."
+],
+"68b04719c1": [
+"Very short video or audio fragments produced an empty buffer that was still processed.",
+"Drop fragments that are too short, with a test.",
+"A bad stream should not cause errors."
+],
+"4c0e2bb734": [
+"The CI system had no way to set up this kind of code report.",
+"Added the report type and a Settings > Reports admin page.",
+"Admins can configure reports from the UI."
+],
+"pgmoneta#1695": [
+"A backup chain that pointed back to itself hung restore and verify forever.",
+"Stop after a maximum depth and fail with an error.",
+"Damaged metadata no longer hangs the tool."
+],
+"IvorySQL#3403": [
+"Oracle mode silently ignored an impossible day-of-week value.",
+"Reject values outside 1 to 7, with a regression test.",
+"Behave like Oracle and do not hide bad dates."
+],
+"pgexporter#705": [
+"A reply with too many columns wrote past the end of an array.",
+"Reject the column count, with a test.",
+"Out-of-bounds write from server data."
+],
+"vitess#22163": [
+"CONV, BIN and OCT returned 0 for an empty string; MySQL returns NULL.",
+"Return NULL, and fix how bit literals are sized.",
+"Match MySQL results."
+],
+"sktime#11933": [
+"A time-series transform replaced your row labels with 0, 1, 2.",
+"Keep the original index, with a test.",
+"Results can be matched back to the data."
+],
+"pgvictoria#102": [
+"Column counts and names from the server were not limited.",
+"Reject too many columns and cut long names, with tests.",
+"Stops memory being overwritten."
+],
+"vitess#22152": [
+"Very large unsigned lengths wrapped to negative, so LEFT returned an empty string.",
+"Clamp the value instead of wrapping.",
+"Silently wrong query results."
+],
+"pgmoneta#1691": [
+"Oversized values in a backup's info file overflowed their fields.",
+"Clamp each value to its field size, with a test.",
+"A damaged file cannot corrupt memory."
+],
+"sktime#11914": [
+"HOG1D transform dropped your row labels.",
+"Keep the input index.",
+"Same bug fixed in sibling transforms."
+],
+"etcd#22910": [
+"An error message showed the wrong value for a bad consistency flag.",
+"Print what the user actually typed, with tests.",
+"Error messages should help."
+],
+"IvorySQL#3384": [
+"Scientific notation printed a lowercase e where Oracle prints E.",
+"Output E in Oracle mode only.",
+"Applications moved from Oracle expect the same text."
+],
+"vitess#22133": [
+"A bad regexp pattern was hidden when another argument was NULL.",
+"Report the bad pattern, as MySQL does.",
+"Errors should not be silently swallowed."
+],
+"aa5045ddbf": [
+"Caches were lost between builds.",
+"Keep a cache directory for each project.",
+"Later builds can reuse downloaded files."
+],
+"b177570bfc": [
+"A project named audit could be created but never opened.",
+"Reserve that name.",
+"Its address clashed with the audit log page."
+],
+"66219d23c8": [
+"On PostgreSQL 18 the WAL reader used the old item size and misread everything after it.",
+"Use the new 16-byte size.",
+"A backup tool must read WAL correctly on new versions."
+],
+"bcb72f2868": [
+"Two WAL record types were described wrongly and one left a pointer to freed memory.",
+"Read the fields in PostgreSQL's order and keep the buffer.",
+"The WAL inspection output is now correct and safe."
+],
+"etcd#22898": [
+"Granting a role with an empty start key ignored the end key.",
+"Use the same range logic for that case, with tests.",
+"The permission you ask for is the permission granted."
+],
+"vitess#22131": [
+"RANDOM_BYTES with an invalid length returned NULL; MySQL raises an error.",
+"Raise the same out-of-range error.",
+"Match MySQL behaviour."
+],
+"etcd#22897": [
+"etcdctl watch mis-read the key when a word of your command appeared twice.",
+"Remove the command arguments by count, not by searching.",
+"The wrong key or range could be watched."
+],
+"sktime#11910": [
+"The DWT transform dropped your row labels.",
+"Keep the input index.",
+"Results stay matched to the data."
+],
+"vitess#22130": [
+"Overflowing maths returned NULL or infinity; MySQL raises an error.",
+"Return the out-of-range error.",
+"Wrong numbers should not pass silently."
+],
+"IvorySQL#3371": [
+"Oracle mode accepted Julian day 0.",
+"Reject values outside Oracle's range, with tests.",
+"Invalid dates should fail."
+],
+"sktime#11907": [
+"The slope transform replaced row labels with integers.",
+"Keep the input index.",
+"First fix of this family of bugs."
+],
+"c56df9e328": [
+"An object tracker predicted wildly wrong positions for things moving left or up.",
+"Use a signed divisor, with a test.",
+"Tracked objects kept getting new IDs."
+],
+"mifos-gazelle#224": [
+"Several documentation links were broken.",
+"Fixed the paths.",
+"New users can follow the docs."
+],
+"785993e4c3": [
+"The CI system could not produce reports after a build.",
+"Added a reports section, a plug-in interface and a list report.",
+"Users see results without changing the build outcome."
+],
+"f06d0021a0": [
+"Manual builds cloned the whole repository every time.",
+"Added an option to use the local mirror.",
+"Faster manual builds and less load."
+],
+"af58a4c727": [
+"Resuming a saved session from the command line was ignored.",
+"Use the saved conversation and save it back.",
+"Scripts and CI can continue a session."
+],
+"867fa7021e": [
+"The new PostgreSQL version was not tested.",
+"Added PostgreSQL 19 to testing.",
+"Problems show up before users hit them."
+],
+"vitess#22106": [
+"ROUND on very large integers wrapped around to wrong values.",
+"Check for overflow and raise an error.",
+"Silently wrong numbers."
+],
+"ac5dac0a82": [
+"The automatic review command could not run without a screen.",
+"Run it headless and exit non-zero for a rejected patch.",
+"CI can block a bad change."
+],
+"56eeb74a18": [
+"Test data for a WAL page that continues a record was not marked as such.",
+"Marked the continuation page in the tests.",
+"Tests match the real WAL format."
+],
+"cf61ce4d28": [
+"A stricter checksum check broke two WAL tests.",
+"Updated the tests to compare correctly.",
+"Kept the test suite passing."
+],
+"5e58f7e22a": [
+"A failed Docker build left its image behind.",
+"Track the last step image and remove it.",
+"The build server's disk does not fill up."
+],
+"7ffdc33d6b": [
+"A failed Docker build left a stopped container behind.",
+"Pass the force-remove option.",
+"No leftover containers on every failure."
+],
+"8f855a0e92": [
+"Backups stored only in Google Cloud Storage were all marked invalid on their first verify.",
+"Check the objects in the bucket, as for Azure.",
+"Good backups were reported as broken."
+],
+"93033d20b6": [
+"Uploading to Azure read the whole file into memory, about 3 GB for a 1 GB file.",
+"Stream the file instead.",
+"Large backups no longer exhaust memory."
+],
+"7c6eae5f91": [
+"When the remote disk was full, WAL streaming stalled without any error.",
+"Check every write and fail loudly.",
+"You must know when WAL is not being saved."
+],
+"ad6d6e6563": [
+"Failed SSH uploads were reported as successful, and tablespaces were not uploaded properly.",
+"Check every result and upload tablespaces.",
+"A false \"success\" means data loss at restore time."
+],
+"9a4c215de0": [
+"The test S3 server lacked versioning and Object Lock.",
+"Switched tests to versitygw.",
+"Those features can now be tested."
+],
+"7eed6eaabd": [
+"Every S3 request sent the Host header twice, which servers must reject.",
+"Add it only if not already there.",
+"S3 works with standard servers."
+],
+"b6b0fd925d": [
+"Deleting backups from S3 failed because a required checksum header was missing.",
+"Send Content-MD5.",
+"Delete works on AWS-compatible storage."
+],
+"mifos-gazelle#219": [
+"On macOS the setup script left shell files owned by root.",
+"Use the user's primary group.",
+"Setup works on Macs."
+],
+"sktime#11879": [
+"A weighted percentile returned the lower value, so it disagreed with the normal median.",
+"Average the lower and upper percentiles.",
+"Correct statistics for even-sized data."
+],
+"mifos-gazelle#216": [
+"The pinned Helm version was old and the config setting was ignored.",
+"Updated the pin and honoured the setting.",
+"Matches the Kubernetes version in use."
+],
+"9a1495f884": [
+"Compression followed tablespace links and processed files twice, breaking incremental backups.",
+"Do not follow symlinked directories.",
+"Incremental backups with tablespaces work."
+],
+"eaaa741670": [
+"Tests that expect an error could not be written as integration tests.",
+"Added a negative integration test type.",
+"Failure paths can be tested."
+],
+"etcd#22827": [
+"A failed snapshot restore left half-written directories behind.",
+"Remove only what the restore created.",
+"You can retry cleanly. AI tools helped, as disclosed in the PR."
+],
+"vitess#22080": [
+"Integer multiplication could silently wrap to a wrong number.",
+"Detect overflow and raise an error.",
+"Wrong query results."
+],
+"bitcoin#36877": [
+"Error cases of an RPC call were untested.",
+"Added three checks.",
+"Protects the error behaviour."
+],
+"etcd#22823": [
+"A test passed even if the wrong error came back.",
+"Check for the exact error.",
+"A test should fail when the code is wrong."
+],
+"bitcoin#36851": [
+"joinpsbts was not tested with zero or one input.",
+"Added those cases.",
+"Covers the minimum-input rule."
+],
+"47bbb4cd4d": [
+"A restore could use backup files that had changed since the backup.",
+"Verify the backup and its parents against their hashes first.",
+"Never restore damaged data."
+],
+"8eefb7a9f6": [
+"A damaged byte in a parent backup could slip through a deep verify.",
+"Verify every backup in the chain.",
+"An incremental is only as good as its parents."
+],
+"fec8d055ae": [
+"Code checked for NULL where it can never be NULL.",
+"Removed the dead checks.",
+"Clean static analysis."
+],
+"7d30db7d2b": [
+"A leftover NULL check that can never trigger.",
+"Removed it.",
+"Clean static analysis."
+],
+"8c86e4587c": [
+"A rebuilt table could have a visibility map pointing at blocks that no longer exist.",
+"Check the map against the table during deep verify.",
+"Page checksums alone miss this."
+],
+"835ca45433": [
+"Deep verify only checked that backups combine, not that the result is good.",
+"Verify the rebuilt pages.",
+"Catches damage before you need the restore."
+],
+"2e0e5c1526": [
+"One test left broken backups behind and made another test fail.",
+"Reset the backup store after it.",
+"Tests no longer depend on order."
+],
+"2683715d71": [
+"A corrupt WAL record length underflowed to about 4 GB.",
+"Reject records shorter than their header.",
+"Huge allocation and reads from bad input."
+],
+"3f3c10f1e3": [
+"A test that expects an error was failed by the test harness.",
+"Marked it as a negative test.",
+"Keeps CI green for the right reason."
+],
+"cc201e6138": [
+"Verify never checked that an incremental chain can actually be rebuilt.",
+"Added an optional --deep check that rebuilds it.",
+"Find out before disaster, without a full restore."
+],
+"626c215aff": [
+"A missing parent backup produced a flood of confusing errors.",
+"Check the parent chain first.",
+"The user sees the real cause."
+],
+"vitess#22051": [
+"Integer division gave wrong results at the largest values.",
+"Fixed the boundary check.",
+"Correct query results."
+],
+"3a5c2ea2f4": [
+"WAL from an extension's resource manager crashed the WAL inspection tool.",
+"Handle unknown managers.",
+"The tool works on real servers with extensions."
+],
+"fc8d146dd7": [
+"After a table was truncated, the incremental backup kept a stale visibility map.",
+"Convert the limit to map pages and mark the last page changed.",
+"A restored database could return wrong results."
+],
+"6b769f9e80": [
+"An intermediate truncation was ignored when rebuilding a backup chain.",
+"Honour it while combining.",
+"Removed data could reappear."
+],
+"c91ac92a43": [
+"A truncation length could exceed the file segment size, so rebuild failed.",
+"Clamp it to the segment size.",
+"Large tables restore correctly."
+],
+"e60dd5cca6": [
+"Every bzip2 incremental backup failed because it used an empty structure.",
+"Use the real backup object.",
+"The feature works."
+],
+"7ed6427872": [
+"On PostgreSQL 14 to 16, incremental backups missed visibility map changes.",
+"Mark that page changed when heap rows change it.",
+"Restored data could give wrong query results."
+],
+"ollama#19528": [
+"A model name with spaces or newlines changed when written out and read back.",
+"Quote it properly.",
+"Model files stay the same after a round trip."
+],
+"b644e37a74": [
+"Some log messages had wrong format arguments.",
+"Turned on compiler format checking and fixed each case.",
+"Wrong formats can print garbage or crash."
+],
+"295220b2a2": [
+"Some log messages had wrong format arguments.",
+"Turned on compiler format checking and fixed each case.",
+"Wrong formats can print garbage or crash."
+],
+"8f8b230556": [
+"Some log messages had wrong format arguments.",
+"Turned on compiler format checking and fixed each case.",
+"Wrong formats can print garbage or crash."
+],
+"pgagroal#1093": [
+"Some log messages had wrong format arguments.",
+"Turned on compiler format checking and fixed each case.",
+"Wrong formats can print garbage or crash."
+],
+"577fff13f3": [
+"Filtering records out of WAL could be undone by later records, losing rows meant to be kept.",
+"Refuse to filter in those cases.",
+"Silent data loss is worse than an error."
+],
+"a738367a70": [
+"A number format broke the macOS build.",
+"Use the portable 64-bit format.",
+"macOS builds again."
+],
+"3708ac2274": [
+"A restore point name containing % was used as a format string and crashed the WAL tool.",
+"Pass it as data, with format checking on.",
+"Classic format-string crash."
+],
+"63dcd7c372": [
+"Release builds drop asserts, so a bad WAL record read past its end.",
+"Reject it as invalid, as PostgreSQL does.",
+"Found by my WAL fuzzer."
+],
+"fc28d221c6": [
+"A WAL record continuing into the next segment was read wrongly.",
+"Read the rest page by page.",
+"Missing WAL records mean stale restored rows."
+],
+"8759938d76": [
+"WAL converted to PostgreSQL 19 used the beta3 record layout.",
+"Keep the record as the final version expects.",
+"Upgraded WAL must be readable."
+],
+"78cfecfd19": [
+"Two definitions of the same structure broke the build of main.",
+"Use the one shared definition.",
+"Main builds again."
+],
+"8be8ad9495": [
+"Changing the encryption setting made old backups unreadable.",
+"Store the mode in a header byte and read it from there.",
+"Each file describes itself."
+],
+"9ecd112bc7": [
+"The admin tool crashed when the master key was missing and -P was used.",
+"Do not free memory it does not own.",
+"Clear error instead of a crash."
+],
+"2503b86fb3": [
+"Every access-rule error reported line 0.",
+"Set the line number again.",
+"Users can find the bad line."
+],
+"f96818a472": [
+"Metric values had dots replaced, so 1.04 was exported as 1.",
+"Stop treating values as names.",
+"Monitoring showed wrong numbers."
+],
+"pgagroal#1090": [
+"The vault metrics page never answered.",
+"Use the connection already accepted.",
+"Monitoring works."
+],
+"3f7e7990eb": [
+"The admin tool crashed when the master key was missing and -P was used.",
+"Do not free memory it does not own.",
+"Clear error instead of a crash."
+],
+"f2792a300b": [
+"Pre-release PostgreSQL versions were read as version 0.",
+"Accept a major number alone.",
+"Most queries were skipped on betas."
+],
+"df35ef6f29": [
+"The admin tool crashed when the master key was missing and -P was used.",
+"Do not free memory it does not own.",
+"Clear error instead of a crash."
+],
+"1749c0b923": [
+"The admin tool crashed when the master key was missing and -P was used.",
+"Do not free memory it does not own.",
+"Clear error instead of a crash."
+],
+"ec233a87f2": [
+"Weekly retention counted back the wrong weeks.",
+"Step one week at a time.",
+"The wrong backups could be deleted."
+],
+"090f51a5e7": [
+"A log line used the wrong index and read past the array.",
+"Log the backup actually kept.",
+"Out-of-bounds read."
+],
+"045d615761": [
+"A background job that died stayed unfinished forever.",
+"Mark it as failed.",
+"Users see the true state."
+],
+"3b4ec04057": [
+"Two tests repeated the same disk-limit trick.",
+"Moved it into one shared header.",
+"Less duplicated test code."
+],
+"326971bb06": [
+"A failed encryption without workers was reported as success.",
+"Fail the operation.",
+"You must not believe a file is encrypted when it is not."
+],
+"fa9250cf4b": [
+"PostgreSQL 15 database records were described with the wrong layout.",
+"Use the 15 layout from version 15.",
+"Correct WAL output."
+],
+"704905d8b8": [
+"Restore recovery targets were never applied.",
+"Write them at the right step.",
+"Point-in-time recovery works."
+],
+"6d7e11d39d": [
+"Streaming stopped where a timeline ended, after a failover.",
+"Follow the next timeline.",
+"WAL keeps being saved after promotion."
+],
+"7d49a515ce": [
+"A CI run sometimes hung with no clue why.",
+"Record what the stalled run is waiting on.",
+"Evidence before guessing."
+],
+"7a0c6e6c9e": [
+"Verify passed even when a file was missing or unreadable.",
+"Fail the verify.",
+"A false pass is dangerous."
+],
+"95f0b9ec34": [
+"A missing WAL segment did not fail an incremental backup.",
+"Fail it.",
+"The backup would be incomplete."
+],
+"4460563000": [
+"Restoring an uncompressed backup dropped pg_control and config files.",
+"Keep them.",
+"The restored server can start."
+],
+"2d38990731": [
+"A failed verify did not say which files failed.",
+"List them.",
+"Faster diagnosis."
+],
+"8f14a1dece": [
+"Without permission the incremental backup failed late.",
+"Check the permission at the start.",
+"Fail early with a clear reason."
+],
+"2650d1801d": [
+"A filtered WAL file was kept even if writing it failed.",
+"Remove it on failure.",
+"No truncated WAL."
+],
+"f3341d6c0e": [
+"Records after a continued record were skipped.",
+"Fixed the position calculation.",
+"Missing records mean missing data."
+],
+"f88850cae4": [
+"A record whose header crosses a page got the wrong position.",
+"Use where the record really starts.",
+"Correct WAL positions."
+],
+"2c39fc24ef": [
+"A broken tar archive was reported as successful.",
+"Fail when it cannot be completed.",
+"No silently damaged archives."
+],
+"26bed7108f": [
+"A half-written timeline history file stayed forever.",
+"Delete it when the write fails.",
+"It would never be fetched again."
+],
+"2e76948837": [
+"Fixed socket buffer sizes disabled TCP auto-tuning and tests hung.",
+"Stop fixing the sizes.",
+"The cause of the CI hangs."
+],
+"10b4bd0f82": [
+"The PostgreSQL 15 test user lacked permission for a new function.",
+"Grant it in the test setup.",
+"Tests pass for the right reason."
+],
+"c6e42028dc": [
+"A failed close leaked about 2.7 MB.",
+"Free the stream on failure.",
+"No leak in a long-running server."
+],
+"f1e4b9b69f": [
+"The macOS build failed on a missing include.",
+"Added it.",
+"macOS builds again."
+],
+"5e276932aa": [
+"Write errors on backup_label and rebuilt files went unnoticed.",
+"Check the close and fail.",
+"A truncated file must not pass as a good backup."
+],
+"9175ba9e96": [
+"A backup succeeded even if its own metadata files failed to write.",
+"Check flush, sync and close.",
+"The backup could not be trusted or restored."
+],
+"a9b0c73409": [
+"A failed final write during encryption left a short file, and the original was deleted.",
+"Check the close before deleting anything.",
+"This could lose the only copy."
+],
+"6fff48ac66": [
+"A failed write still renamed a partial WAL segment as complete.",
+"Keep it partial and report the error.",
+"A truncated WAL breaks recovery."
+],
+"208dd0be46": [
+"The close error of streamed files was ignored.",
+"Return and check it.",
+"A truncated file could sit inside a full backup."
+],
+"dd1ab7b382": [
+"A received tar file that failed to close was extracted as complete.",
+"Fail the backup.",
+"Silent data loss."
+],
+"c8599430b2": [
+"Failed decompression writes were reported as success, then the source was deleted.",
+"Check the close first.",
+"This could lose data."
+],
+"9415d5e914": [
+"A PostgreSQL 14 to 16 incremental could succeed with truncated files.",
+"Fail it on close errors.",
+"A backup that says success must be complete."
+],
+"2179b6e427": [
+"After a read error, bzip2 still compressed data into a file about to be deleted.",
+"Abandon the stream.",
+"No wasted work on the error path."
+],
+"0bea8a3b0b": [
+"A failed final write in compression was reported as success and the source deleted.",
+"Check flush and close.",
+"This could lose data."
+],
+"b88db0fa45": [
+"Restoring lz4 files failed for empty files and large ones.",
+"Fixed both cases.",
+"The restore works."
+],
+"b8d1a2efdf": [
+"A killed backup process kept the server locked until a restart.",
+"Record the owner and release the lock when it dies.",
+"Backups do not stop silently."
+],
+"48d0758573": [
+"A test expected the old output format and always failed.",
+"Updated the test.",
+"Tests are meaningful again."
+],
+"702b6e8dbf": [
+"The build failed when manual tools were missing.",
+"Skip the manual instead.",
+"Easier to build."
+],
+"3cd755bc7d": [
+"An empty symbol table looked valid and failed only when run.",
+"Mark the block invalid in the editor.",
+"Users see the mistake early."
+],
+"a7e03dfd45": [
+"A symlink target was terminated one byte too far.",
+"Fixed the index and checked the result.",
+"Buffer overflow."
+],
+"89864d90f8": [
+"A cache lock was taken twice and only worked by accident.",
+"Fixed the locking.",
+"Concurrency bug waiting to happen."
+],
+"9752f2ffa0": [
+"An incremental backup made three round trips for every block.",
+"Fetch many blocks in one call.",
+"Much faster over a network (10x at 2 ms)."
+],
+"5f6c9772d6": [
+"File sizes were asked for one by one although already known.",
+"Use the listing's sizes.",
+"Fewer queries, faster backup."
+],
+"3915e8baae": [
+"A symlink target was terminated one byte too far.",
+"Terminate correctly and reject a full buffer.",
+"Buffer overflow."
+],
+"269fb39fb4": [
+"A slow spread checkpoint dominated backup time.",
+"Use a fast checkpoint, as full backups do.",
+"Faster incremental backups."
+],
+"490d39ce5e": [
+"A failed file listing still produced a \"successful\" backup with no data.",
+"Fail the backup.",
+"That backup could never be restored."
+],
+"b67bc628a0": [
+"Unlogged tables' useless data files were copied.",
+"Copy only the initial fork, as pg_basebackup does.",
+"Smaller and correct backups."
+],
+"4abf8922a6": [
+"A refused second backup released the running one's lock.",
+"Release only a lock you took.",
+"A delete could remove the parent of a running backup."
+],
+"3674848113": [
+"Encrypted, uncompressed WAL files were not recognised.",
+"Accept that name.",
+"Incremental backup waited forever."
+],
+"bd6c17ab0c": [
+"Empty lz4 blocks were treated as errors on restore.",
+"Only negative results are errors.",
+"The restored server could not start."
+],
+"68c38c3e8a": [
+"The extension could read only one block per call.",
+"Added a function that reads many.",
+"Removes most network round trips."
+],
+"b695e28a40": [
+"A symlink target was terminated one byte too far.",
+"Terminate correctly.",
+"Buffer overflow."
+],
+"b524bcade2": [
+"An indented config line made trimming write past the buffer.",
+"Use the safe version of the function.",
+"Memory corruption from a config file."
+],
+"2bb4316dd2": [
+"Each backup added one more link in a chain until files could not be opened.",
+"Link straight to the real file.",
+"Long-running backup sets keep working."
+],
+"38cb1c1dfb": [
+"A backup waited forever if WAL streaming had stopped.",
+"Stop with an error; also fixed the busy loop.",
+"No hung backups."
+],
+"0bed1cb329": [
+"Retention marked old backups but never deleted them.",
+"Fixed the double locking.",
+"Disks filled up."
+],
+"51ab86bf7e": [
+"Two backups in the same second shared a name; the failure deleted the finished one.",
+"Wait for an unused name.",
+"A completed backup could be destroyed."
+],
+"f909632fef": [
+"A closed connection was read as \"no data yet\", retrying forever.",
+"Treat it as an error.",
+"WAL streaming silently stopped."
+],
+"dd060ff30b": [
+"Incremental backups copied files that a normal base backup leaves out.",
+"Exclude the same files.",
+"Restored server starts cleanly."
+],
+"826d019507": [
+"New files were recorded as unchanged, so there was nothing to restore them from.",
+"Copy new files in full.",
+"Files could be missing after restore."
+],
+"02623399bc": [
+"The WAL receiver held back the last message until more data arrived.",
+"Process complete messages at once.",
+"WAL is saved without delay."
+],
+"d298224332": [
+"Items were counted as bytes, shifting every block in incremental files.",
+"Count bytes.",
+"Restored data would be wrong."
+],
+"096a7067f8": [
+"Reads over about 32 KB were silently cut off and failed.",
+"Decode the whole response.",
+"Incremental backup works on real files."
+],
+"c6d0eb1a64": [
+"WAL summary started at the checkpoint, not the redo point, so changed blocks were in neither backup.",
+"Start at the parent's START WAL LOCATION.",
+"Silent data loss: 7/10 runs before, 0/10 after."
+],
+"65e341452e": [
+"A long query was copied into a 1 KB stack buffer.",
+"Removed the unsafe copy.",
+"Stack buffer overflow."
+],
+"9dc30c9550": [
+"File names came out empty on some systems because of how dirname behaves.",
+"Stop relying on that behaviour.",
+"Incremental backup broke on non-Linux libraries."
+],
+"cb3f3f4b2c": [
+"A query was copied into a fixed 1 KB buffer without a check.",
+"Removed the fixed buffer.",
+"Not exploitable yet, but one caller away."
+],
+"dc8ebfd433": [
+"Tests did not run under rootless Docker.",
+"Fixed two assumptions in the test scripts.",
+"Contributors on Macs can test."
+],
+"1e6c2b3db6": [
+"On ARM no checksum function was compiled at all.",
+"Always compile the software version.",
+"WAL checks did nothing on ARM."
+],
+"c3163d0b81": [
+"Freeing the result of dirname crashed on macOS.",
+"Free the original allocation.",
+"Crash."
+],
+"7f30592447": [
+"Freeing the result of dirname crashed on macOS.",
+"Free the original allocation.",
+"Crash."
+],
+"c19160d5dc": [
+"Password proofs were compared in a way that leaks timing.",
+"Use a constant-time comparison.",
+"Stops timing attacks."
+],
+"b69a857ca7": [
+"Password proofs were compared in a way that leaks timing.",
+"Use a constant-time comparison.",
+"Stops timing attacks."
+],
+"9a56ab7f80": [
+"Password proofs were compared in a way that leaks timing.",
+"Use a constant-time comparison.",
+"Stops timing attacks."
+],
+"358020e477": [
+"Passwords and proofs were compared in a way that leaks timing.",
+"Use a constant-time comparison.",
+"Stops timing attacks."
+],
+"72a1b883d9": [
+"A message length from the network was used unchecked.",
+"Validate it.",
+"Endless loop or memory error from bad input."
+],
+"f5f1372f49": [
+"A message length from the network was used unchecked.",
+"Validate it.",
+"Endless loop or memory error from bad input."
+],
+"ebaa065a69": [
+"A message length from the network was used unchecked.",
+"Validate it.",
+"A length of -1 looped forever."
+],
+"pgagroal#1072": [
+"Fetching metrics over HTTPS never checked the certificate.",
+"Added certificate verification.",
+"Open to man-in-the-middle."
+],
+"grass#7983": [
+"A map projection function wrote text into buffers of unknown size.",
+"Pass and respect the buffer sizes.",
+"Buffer overflow."
+],
+"6705a02714": [
+"Special values of the text helpers were untested.",
+"Added corner-case tests.",
+"Protects behaviour."
+],
+"b675d6cee7": [
+"The error path could use a NULL pointer and leak a file.",
+"Guarded both.",
+"No crash or leak on errors."
+],
+"e1785abf09": [
+"A missing include for a system function.",
+"Added it.",
+"Builds cleanly on all platforms."
+],
+"58b43fdd28": [
+"A port number was formatted without a size limit.",
+"Use the bounded formatter.",
+"Prevents overflow."
+],
+"373ece55af": [
+"Formatting a huge coordinate needed more space than the buffers had.",
+"Require at least 320 bytes.",
+"Buffer overflow."
+],
+"bfe48e81f4": [
+"Metrics comment lines were missing a space the format requires.",
+"Fixed writing and parsing them.",
+"Monitoring tools can read them."
+],
+"87ecd6b7b5": [
+"Metrics comment lines were missing a space the format requires.",
+"Fixed writing and parsing them.",
+"Monitoring tools can read them."
+],
+"89bbf833dc": [
+"Metrics comment lines were missing a space the format requires.",
+"Fixed writing and parsing them.",
+"Monitoring tools can read them."
+],
+"5e6b2a099c": [
+"A wrongly large port in the config overflowed a 6-byte buffer.",
+"Use the bounded formatter.",
+"Overflow from a config mistake."
+],
+"c55fb73752": [
+"A wrongly large port in the config overflowed a 6-byte buffer.",
+"Use the bounded formatter.",
+"Overflow from a config mistake."
+],
+"8229439fe7": [
+"A very large dataset overflowed a counter and asked for absurd memory.",
+"Fail with a clear limit message.",
+"The real cause is visible."
+],
+"b1c85aeae3": [
+"Importing text data accepted category numbers outside the allowed range.",
+"Reject such features.",
+"Bad values caused confusing results later."
+],
+"87a50aa475": [
+"The command-line tool exited with success even when the operation failed.",
+"Return the real outcome in the exit code.",
+"Scripts can detect a failed backup."
+],
+"7684b7a590": [
+"A long configuration line overflowed two 128-byte buffers.",
+"Bounded the writes.",
+"Stack overflow from a config file."
+],
+"b3af6839c7": [
+"A long configuration line overflowed two 128-byte buffers.",
+"Bounded the writes.",
+"Stack overflow from a config file."
+],
+"1ba5733b8a": [
+"Verify could not detect a page already corrupt when it was backed up.",
+"Added PostgreSQL page checksum checks.",
+"Find corruption before you rely on the backup."
+],
+"3d8c29bb38": [
+"Closing a child process lost its exit status.",
+"Return the status.",
+"Callers can tell that it failed."
+],
+"grass#7922": [
+"There was no guide for testing C functions.",
+"Added that section to the testing docs.",
+"Helps new contributors."
+],
+"pgagroal#1061": [
+"The test script did not run on macOS.",
+"Used portable commands.",
+"Mac contributors can test."
+],
+"75945fc80b": [
+"A dot in a folder name cut the path short.",
+"Look for the extension only in the file name.",
+"Wrong file paths."
+],
+"3a26473f89": [
+"A maths test failed by one tiny rounding step.",
+"Relaxed that one tolerance.",
+"Removes a false failure."
+],
+"7440b8fafd": [
+"Special numbers and booleans were untested.",
+"Added corner-case tests.",
+"Protects behaviour."
+],
+"pgagroal#1056": [
+"Infinity, NaN and large negative numbers were untested.",
+"Added tests; no bug found.",
+"Pins the behaviour."
+],
+"96b08ee780": [
+"On ARM the checksum function pointer stayed empty and was called.",
+"Always fall back to software.",
+"Crash on ARM."
+],
+"7749bc93df": [
+"The build still tried to make docs when tools were missing.",
+"Set the flag that is actually read.",
+"The build no longer stops."
+],
+"1cb120e888": [
+"The pooler lacked text helpers its sister projects have.",
+"Added four helpers.",
+"Same code can be shared."
+],
+"009b4033af": [
+"A failed allocation was reported as success.",
+"Report the failure.",
+"Avoids a crash far away from the cause."
+],
+"87355702da": [
+"A silent connection was retried forever, millions of reads per second.",
+"Put a limit on retries.",
+"No hang or CPU burn."
+],
+"f701205ade": [
+"Memory allocations were not checked, and a file could leak.",
+"Check them and close the file.",
+"No crash under low memory."
+],
+"b03485f75b": [
+"Fixed buffers could cut off values.",
+"Build the strings dynamically.",
+"Less code and no truncation."
+],
+"5a419b0f13": [
+"Fixed buffers could cut off values.",
+"Build the strings dynamically.",
+"Less code and no truncation."
+],
+"e1d0477ba9": [
+"Fixed buffers could cut off values.",
+"Build the strings dynamically.",
+"Less code and no truncation."
+],
+"b38adfefca": [
+"Fixed buffers could cut off values.",
+"Build the strings dynamically.",
+"Less code and no truncation."
+],
+"798c45ff5c": [
+"The maximum number of aliases could overflow a column.",
+"Build it with safe append helpers.",
+"Handles the worst case."
+],
+"3dc217a8e3": [
+"Two unused fields in an install command.",
+"Removed them.",
+"Cleaner code; no behaviour change."
+],
+"3a6ba2060d": [
+"Number formatting helpers had no edge tests.",
+"Added tests.",
+"Protects behaviour."
+],
+"0c53c3b77f": [
+"Number-to-text code could cut digits.",
+"Use the dynamic formatter.",
+"Correct output for large values."
+],
+"0e07d5999a": [
+"A file stayed open and a parse result was unchecked.",
+"Close it and check.",
+"No leak or crash."
+],
+"ecc4c59ae4": [
+"The largest numbers lost their last digit.",
+"Size the buffer correctly.",
+"Wrong values printed."
+],
+"5cb391d3f7": [
+"The largest numbers lost their last digit.",
+"Size the buffer correctly.",
+"Wrong values printed."
+],
+"5778954e14": [
+"The largest numbers lost their last digit.",
+"Size the buffer correctly.",
+"Wrong values printed."
+],
+"43da46da2b": [
+"A maximum-length password wrote one byte past the buffer.",
+"Stop one character earlier.",
+"Stack overflow."
+],
+"392a29586a": [
+"Network setup did not check memory allocations.",
+"Check them.",
+"Fail cleanly instead of crashing."
+],
+"a566f127fd": [
+"Adding a user could write at the wrong position after a read error.",
+"Check the error and reposition.",
+"The users file could be corrupted."
+],
+"9d499eae61": [
+"Allocations were written to without a check.",
+"Check them.",
+"Fail cleanly instead of crashing."
+],
+"d521681f2b": [
+"Logging a memory dump could crash if allocation failed.",
+"Check the line first.",
+"Logging should never crash."
+],
+"5bf9394dc5": [
+"A failed buffer growth led to a write through NULL.",
+"Keep the old buffer and report it.",
+"No crash."
+],
+"09fb368818": [
+"A failed array growth lost the data and crashed.",
+"Grow through a temporary pointer.",
+"No leak or crash."
+],
+"8c0ec2344f": [
+"On BSD and macOS queued connections waited until a new one arrived.",
+"Accept all of them each time.",
+"Clients no longer hang."
+],
+"61ad02d40c": [
+"CI had no static analysis.",
+"Added cppcheck that fails only on new findings.",
+"Stops new bugs without fixing hundreds first."
+],
+"2fd3f1282c": [
+"Child processes ending during shutdown became zombies.",
+"Collect them before shutting down.",
+"Clean shutdown."
+],
+"32dfc29574": [
+"A buffer growth was not checked.",
+"Check it.",
+"No crash when memory runs out."
+],
+"c6b5dea4f9": [
+"A log line could be NULL when measured.",
+"Check it first.",
+"No crash while logging."
+],
+"1c318cabd1": [
+"A maximum-length password wrote one byte past the buffer.",
+"Leave room for the terminator.",
+"Stack overflow."
+],
+"f01f41d2ca": [
+"Allocations were used without a check.",
+"Check them.",
+"No crash when memory runs out."
+],
+"ff61a50ecf": [
+"Network setup did not check allocations.",
+"Check them.",
+"No crash when memory runs out."
+],
+"pgagroal#1017": [
+"A message length from the database was used unchecked; -1 looped forever.",
+"Bound the parsing.",
+"No hang from a bad reply."
+],
+"64e1c984b8": [
+"The WAL browser's folder list was not bounded.",
+"Added the limit.",
+"No overflow with many files."
+],
+"ff6296adaf": [
+"Tests failed because an outside website was down.",
+"Disabled them for now.",
+"CI is green for real changes."
+],
+"cfa6e1c64b": [
+"Allocations were not checked.",
+"Check them.",
+"No crash when memory runs out."
+],
+"88ce648755": [
+"Array growth was not checked.",
+"Check it.",
+"No crash when memory runs out."
+],
+"b226ce0e3b": [
+"An outside catalogue changed a record, so tests failed.",
+"Updated the expected data.",
+"CI is green again."
+],
+"8be9d49fd9": [
+"A log line could be NULL.",
+"Check it first; ported from pgmoneta.",
+"No crash."
+],
+"aee9fd3f79": [
+"A random-noise test failed too often.",
+"Relaxed the tolerance to what the data allows.",
+"Removes a flaky test."
+],
+"a054fc8832": [
+"Memory growth results were used without a check.",
+"Check them.",
+"No crash."
+],
+"b39126ad7c": [
+"Inner checks that could never be false.",
+"Removed them.",
+"Cleaner code."
+],
+"7dc9de4bc0": [
+"A maximum-length password wrote one byte past the buffer.",
+"Stop one character earlier.",
+"Stack overflow."
+],
+"b1136378b4": [
+"Allocations were used in pointer maths without a check.",
+"Check them.",
+"No crash."
+],
+"3fc57a2e63": [
+"An error after success could free the same memory twice.",
+"Clear pointers after freeing.",
+"Double free."
+],
+"912eeee8bb": [
+"Appending to the users file relied on an implicit position.",
+"Reposition explicitly.",
+"Safer file writing."
+],
+"de3794ef91": [
+"Reading the checksum file ignored errors.",
+"Check the results.",
+"Bad input is noticed."
+],
+"55b1913092": [
+"An error path used a message that was never set.",
+"Guard it.",
+"Crash on a failed write."
+],
+"23c96b62e3": [
+"A failed allocation leaked and then crashed.",
+"Check before using it.",
+"No leak or crash."
+],
+"267e367e06": [
+"A log line could be NULL.",
+"Check it first.",
+"No crash."
+],
+"8219b24096": [
+"A read error on the users file was not noticed.",
+"Check and reposition before appending.",
+"The file could be corrupted."
+],
+"fc2cd0a8f5": [
+"r.coin continued silently when it received no data.",
+"Fail with an error.",
+"No empty or wrong result."
+],
+"44a5234a3e": [
+"A function had once stopped working and no test noticed.",
+"Added a test.",
+"It cannot break silently again."
+],
+"88fbc01359": [
+"Text-to-number conversions were trusted blindly.",
+"Validate them.",
+"Bad input is rejected."
+],
+"200fc35d84": [
+"A maximum-length password wrote one byte past the buffer.",
+"Stop one character earlier.",
+"Stack overflow."
+],
+"8d6cb54e12": [
+"An error path could free memory twice.",
+"Clear freed pointers.",
+"Double free."
+],
+"3c07d40c6f": [
+"A failed memory growth leaked and then crashed.",
+"Check the result first.",
+"No crash."
+],
+"1d56540344": [
+"Allocations were used in pointer maths without a check.",
+"Check them.",
+"No crash."
+],
+"b5709e8efc": [
+"Parsing a backup label had no field width limit.",
+"Added limits.",
+"Buffer overflow from a bad file."
+],
+"316fc1b333": [
+"More error paths could free memory twice.",
+"Clear freed pointers.",
+"Double free."
+],
+"grass#7840": [
+"Repeated setup kept adding the same paths.",
+"Add them only once.",
+"Environment variables no longer grow forever."
+],
+"grass#7835": [
+"An empty list caused a null pointer crash.",
+"Handle the empty case.",
+"Crash through the public API."
+],
+"e7077890fc": [
+"Docs said Azure buckets work without login, which is not true.",
+"Removed the claim.",
+"Accurate docs."
+],
+"9698860668": [
+"The macOS build failed on a missing include.",
+"Added it.",
+"macOS builds."
+],
+"70fd21a020": [
+"The wrong user's credentials could be picked, reading past the array.",
+"Fixed the index and handled not found.",
+"Security bug."
+],
+"668bb15768": [
+"Links in the Chinese docs returned 404.",
+"Fixed them.",
+"Working docs."
+],
+"a6395fe3d6": [
+"Feature-gate cross links returned 404.",
+"Fixed them.",
+"Working docs."
+],
+"pgagroal#1192": [
+"A worker gave up after one failed connection to the main process, which macOS refuses when busy.",
+"Retry the connection.",
+"The pooler could lose a connection and then kill the worker."
+],
+"pgmoneta#1931": [
+"Failed file copies in the hot standby were ignored.",
+"Check and report them.",
+"A broken standby looked healthy."
+],
+"pgagroal#1187": [
+"On BSD and macOS, stopping one watcher also removed the other side's event.",
+"Remove only its own.",
+"Connections stopped being watched."
+],
+"pgmoneta#1920": [
+"A query with no rows or a bad column crashed the helper.",
+"Added guards.",
+"No crash on empty results."
+],
+"pgvictoria#116": [
+"A failed JSON reader setup leaked a file handle and memory.",
+"Clean up on error.",
+"No leaks."
+],
+"pgmoneta#1902": [
+"With verbose process titles, the title could be written past its memory area.",
+"Cut it to the original length.",
+"Memory corruption."
+],
+"pgmoneta#1894": [
+"Very large inputs overflowed BZip2's 32-bit lengths.",
+"Reject them first.",
+"No wrong sizes or overflow."
+],
+"pgexporter#756": [
+"Crash backtraces did not work on macOS.",
+"Added a macOS version.",
+"Easier debugging."
+],
+"pgagroal#1169": [
+"Crash backtraces did not work on macOS.",
+"Added a macOS version.",
+"Easier debugging."
+],
+"pgagroal#1167": [
+"A worker killed while logging kept the log lock forever.",
+"Block signals while holding it.",
+"The whole server could hang."
+],
+"pgmoneta#1858": [
+"Memory leaked when the control file checksum failed.",
+"Free it.",
+"No leak."
+],
+"pgmoneta#1854": [
+"A process killed while logging left everyone else waiting.",
+"Another process takes over the lock.",
+"The server no longer hangs."
+],
+"pgmoneta#1830": [
+"The test script broke on paths with spaces and still reported success.",
+"Fixed the script.",
+"A false pass is dangerous."
+],
+"pgmoneta#1787": [
+"Chunked HTTP data split across reads was mis-read.",
+"One shared stream reader.",
+"Cloud storage responses parse correctly."
+],
+"pgvictoria#108": [
+"Message lengths were not checked.",
+"Validate headers and lengths.",
+"No reads past the buffer."
+],
+"pgmoneta#1739": [
+"The text encoding helpers had no tests.",
+"Added unit tests.",
+"Protects behaviour."
+],
+"pgmoneta#1720": [
+"Commas or long rows broke the backup manifest.",
+"Quote fields and remove the line limit.",
+"The manifest is read back correctly."
+],
+"pgvictoria#100": [
+"The management socket was open to other users.",
+"Restrict its permissions and fix a leak.",
+"Security."
+],
+"pgagroal#1097": [
+"Debug logging made the pooler about 5 times slower on macOS.",
+"Format the time prefix once per second.",
+"Tests stopped timing out."
+],
+"pgexporter#608": [
+"A memory mapping call failed on FreeBSD and OpenBSD.",
+"Pass the portable value.",
+"Works on BSD."
+],
+"pgmoneta#1935": [
+"The metrics page wrote an already freed response.",
+"Send it safely from the cache.",
+"Use after free."
+],
+"pgmoneta#1914": [
+"A fixed 200-byte field held a transaction name.",
+"Make it dynamic.",
+"No truncation or overflow."
+],
+"pgmoneta#1910": [
+"A truncated error message was read past its end.",
+"Bound the scan.",
+"Out-of-bounds read."
+],
+"pgexporter#766": [
+"Merging query results failed when the first was empty.",
+"Handle the empty case.",
+"No crash."
+],
+"pgexporter#763": [
+"A bad metrics file leaked memory.",
+"Free on the error path.",
+"No leak."
+],
+"pgexporter#761": [
+"A malformed startup packet was read past its end.",
+"Validate the pairs.",
+"Untrusted input."
+],
+"pgmoneta#1881": [
+"Long or '='-containing lines in pgBackRest files were mis-read.",
+"Split at the first '=' with no limit.",
+"Migration reads correct values."
+],
+"pgexporter#751": [
+"A silent server made login spin at 100% CPU.",
+"Wait with a timeout.",
+"The timeout actually works."
+],
+"pgmoneta#1860": [
+"A plain HTTP request on a TLS port was scanned past its end.",
+"Limit the scan to the message length.",
+"Out-of-bounds read."
+],
+"pgmoneta#1853": [
+"Pages changed during a backup were reported as corrupt.",
+"Handle them as PostgreSQL does.",
+"No false alarms."
+],
+"pgmoneta#1835": [
+"A missing backup in migration was untested.",
+"Added the test.",
+"The failure is clean and clear."
+],
+"pgexporter#742": [
+"Changing a setting at runtime could crash.",
+"Keep the shared query trees intact.",
+"The service stays up."
+],
+"cisys#184": [
+"Builds had no safe way to use passwords.",
+"Secrets, hidden in logs.",
+"Credentials do not leak."
+],
+"pgmoneta#1773": [
+"Weekly retention slipped when clocks changed for daylight saving.",
+"Count by calendar days.",
+"The wrong backup could be deleted."
+],
+"pgmoneta_mcp#245": [
+"No tab completion for the commands.",
+"Added shell completion output.",
+"Easier to use."
+],
+"pgmoneta_mcp#241": [
+"The assistant could not restore from Azure or Google storage.",
+"Added both tools.",
+"Completes cloud restore."
+],
+"pgexporter#653": [
+"Copying a file gave it wider permissions than the original.",
+"Keep the source permissions.",
+"Security."
+],
+"pgagroal#1073": [
+"The same validation code was written twice.",
+"Moved into one helper.",
+"Less duplication."
+],
+"cisys#191": [
+"No notifications for builds or comments.",
+"Optional email notifications.",
+"Users hear about results."
+],
+"pgexporter#670": [
+"Index creation progress was not monitored.",
+"Added those metrics.",
+"Operators can watch long builds."
+],
+"pgmoneta#1868": [
+"WAL could not be shipped to S3 or Azure.",
+"Added both, with retention.",
+"Off-site WAL copies."
+],
+"pgmoneta#1856": [
+"A failed JSON reader setup leaked a file handle and memory.",
+"Clean up on error.",
+"No leaks."
+],
+"pgmoneta#1850": [
+"Azure storage support was incomplete.",
+"Added listing and the missing commands.",
+"Usable Azure backups."
+],
+"pgexporter#744": [
+"One byte was written past a decompression buffer.",
+"Fixed the size.",
+"Heap overflow."
+],
+"pgexporter#729": [
+"The test script thought every port was free on macOS.",
+"Use lsof there.",
+"Tests work on Macs."
+],
+"pgexporter#724": [
+"A string with only line endings counted as a number.",
+"Require a digit.",
+"Correct parsing."
+],
+"pgexporter#720": [
+"The JSON parser measured the string again and again.",
+"Measure once.",
+"Much faster on large input."
+],
+"pgexporter#717": [
+"Any request starting with GET without a space was accepted.",
+"Require \"GET \".",
+"No out-of-bounds pointer."
+],
+"pgexporter#715": [
+"Empty (NULL) input crashed two string helpers.",
+"Check first.",
+"No crash."
+],
+"pgexporter#713": [
+"Large numbers were silently cut to int.",
+"Reject them.",
+"Wrong values."
+],
+"pgexporter#712": [
+"A line ending split across reads broke HTTP parsing.",
+"Handle the split.",
+"Responses parse correctly."
+],
+"pgexporter#708": [
+"Path variables had four bugs, including a crash.",
+"Fixed them.",
+"Configuration paths resolve properly."
+],
+"pgexporter#706": [
+"A tree iterator restarted from the top after removing items.",
+"Track that it has started.",
+"No repeated entries."
+],
+"pgexporter#696": [
+"HTTP headers were matched case-sensitively.",
+"Ignore case, as the standard requires.",
+"Works with any server."
+],
+"pgmoneta#1867": [
+"Process titles copied stack memory past the string.",
+"Cut to the initial length.",
+"Memory leak into process info."
+],
+"pgmoneta#1861": [
+"Some lz4 files could not be restored.",
+"Fixed the buffer layout.",
+"The restore works."
+],
+"pgagroal#1147": [
+"Compression helpers kept freed pointers and missed NULL checks.",
+"Clear and check them.",
+"Double free."
+],
+"pgagroal#1159": [
+"A socket stayed open when setup failed.",
+"Close it.",
+"No leak."
+],
+"pgmoneta#1726": [
+"A line ending split across reads was mis-read.",
+"Handle the split.",
+"Responses parse correctly."
+],
+"cisys#208": [
+"A restart logged users out, and default passwords were accepted in production.",
+"Keep sessions and refuse dev secrets.",
+"Safer deployment."
+],
+"cisys#204": [
+"Host reports could run unasked, even for pull requests, with server secrets.",
+"Only when an admin configures them.",
+"Security."
+],
+"cisys#174": [
+"Admins could not see or clear the build queue.",
+"A queue page with bulk cancel.",
+"Easier operation."
+],
+"pgmoneta#1863": [
+"Barman repositories could not be migrated.",
+"Added support.",
+"Users can switch tools."
+],
+"pgagroal#1157": [
+"Empty input crashed two text helpers.",
+"Check for NULL.",
+"No crash."
+],
+"cisys#206": [
+"Only a developer setup existed.",
+"A real single-host install with HTTPS.",
+"Deployable."
+],
+"pgagroal#1150": [
+"An unknown option crashed the vault program.",
+"Added the list terminator and --version.",
+"No crash on a typo."
+],
+"pgexporter#703": [
+"A long setting name overflowed a buffer and killed the worker.",
+"Reject it.",
+"Stack overflow."
+],
+"pgmoneta#1851": [
+"Migration allowed only one backup chain per repository.",
+"Allow several.",
+"Real repositories have many."
+],
+"pgagroal#1153": [
+"Signal handlers logged, which could deadlock.",
+"The handler only records; the main loop does the work.",
+"No hangs."
+],
+"pgmoneta#1794": [
+"Old PostgreSQL versions were still supported and 19 was not.",
+"Support 15 to 19 only.",
+"Simpler and current."
+],
+"IvorySQL#3576": [
+"Very large intervals overflowed in comparison.",
+"Normalize them first.",
+"Wrong ordering."
+],
+"IvorySQL#3586": [
+"TO_DATE silently threw away fractional seconds and time zones.",
+"Reject those formats.",
+"No silent data loss."
+],
+"pgexporter#700": [
+"A background worker used the server connection without the lock.",
+"Take the same lock.",
+"Race condition."
+],
+"postgres#d8a60c8f5dffea52f368ebb7fd40aebcdf041853": [
+"dblink could return rows even though it reported the query as failed.",
+"Discard the collected rows after an error.",
+"Matches the documented behaviour."
+],
+"IvorySQL#3532": [
+"Oracle's hexadecimal number formats were not supported.",
+"Added them.",
+"Oracle compatibility."
+],
+"pgmoneta#1728": [
+"Numbers too big for an int were silently truncated.",
+"Reject them.",
+"Validation could be bypassed."
+],
+"pgmoneta#1737": [
+"A block lookup could read past its buffer.",
+"Clamp the end point.",
+"Heap over-read."
+],
+"pgexporter#692": [
+"A test put a huge structure on the stack.",
+"Allocate it on the heap.",
+"The test no longer crashes."
+],
+"pgagroal#1117": [
+"A tree iterator restarted from the top after removing items.",
+"Track that it has started.",
+"No repeated entries."
+],
+"pgagroal#1103": [
+"Writing to a closed connection killed the worker.",
+"Ignore that signal and handle the error.",
+"Workers stay alive."
+],
+"pgmoneta#1725": [
+"Tests crashed under memory checking and CI was broken.",
+"Fixed the tests and scripts.",
+"CI is green."
+],
+"pgexporter#702": [
+"A failed iterator setup left a stale pointer.",
+"Clear it first.",
+"No use of garbage."
+],
+"pgagroal#1114": [
+"A failed iterator setup left a stale pointer.",
+"Clear it first.",
+"No use of garbage."
+],
+"etcd#22845": [
+"A huge revision bump wrapped to a negative number.",
+"Reject it.",
+"Corrupt revision after restore."
+],
+"postgres#388f2db2994e216f15f004c4addbe4851871f954": [
+"pg_upgrade ran a check on version 18 that can no longer fail there.",
+"Skip it.",
+"No unnecessary work or errors on upgrade."
+],
+"mifos-gazelle#202": [
+"Payment demos broke after services were renamed.",
+"Updated them.",
+"The demos work."
+],
+"vitess#22075": [
+"Concurrent queries shared one regexp matcher.",
+"Give each evaluation its own.",
+"Race condition with wrong results."
+],
+"pgexporter#668": [
+"File path settings were cut to a short length.",
+"Treat them as paths.",
+"Long paths work."
+],
+"pgexporter#651": [
+"Prepared transactions were not monitored.",
+"Added a metric.",
+"Forgotten ones cause trouble."
+],
+"postgres#4280abf88409d09e5828c4642219df053220a650": [
+"Restoring a backup chain could bring back deleted rows.",
+"Handle truncation in intermediate backups.",
+"Data correctness."
+],
+"pgexporter#672": [
+"Memory was used without checking the allocation.",
+"Check it.",
+"No crash."
+],
+"pgexporter#654": [
+"PostgreSQL 19 was not supported.",
+"Added the base support.",
+"Ready for the new release."
+],
+"pgmoneta#1495": [
+"Progress reporting read an uninitialized array.",
+"Initialize it.",
+"Garbage progress values."
+],
+"pgmoneta#1493": [
+"Retention settings with blanks or placeholders were parsed wrongly.",
+"Fixed the parser.",
+"Wrong retention deletes backups."
+],
+"pgmoneta#1542": [
+"Only default page and WAL sizes were supported.",
+"Read the server's sizes.",
+"Works with custom builds."
+],
+"pgmoneta#1510": [
+"A long configuration line overflowed two buffers.",
+"Bound the writes.",
+"Stack overflow."
+],
+"pgmoneta#1491": [
+"A cloud restore could overwrite the local copy of a backup.",
+"Download into a workspace first.",
+"You could lose a good backup."
+],
+"pgmoneta#1466": [
+"Server-side lz4 backups could not be decoded.",
+"Decode the standard frames.",
+"The feature works."
+],
+"pgmoneta#1330": [
+"Cloud storage backup and restore were untested.",
+"Added tests.",
+"Catches regressions."
+],
+"pgmoneta#1556": [
+"A test waited too long to see an async backup running.",
+"Do not sleep for async ones.",
+"Reliable tests."
+],
+"pgmoneta#1497": [
+"A test freed memory it did not own and aborted the run.",
+"Do not free it.",
+"The whole test run completes."
+],
+"pgmoneta#1490": [
+"The benchmark script accepted bad arguments.",
+"Validate them early.",
+"Fails fast."
+],
+"pgmoneta#1481": [
+"A documented setting was never read.",
+"Added it to the parser.",
+"The setting works."
+],
+"pgmoneta#1472": [
+"Incremental backups failed on macOS.",
+"Fixed three platform assumptions.",
+"Works on Macs."
+],
+"pgvictoria#68": [
+"No command to suggest tuning values.",
+"Added suggest.",
+"Recommends 20 settings."
+],
+"pgagroal#1079": [
+"Clients could not log in with certificates.",
+"Added certificate login and revocation lists.",
+"Stronger authentication."
+],
+"pgmoneta#1509": [
+"PostgreSQL 19 beta4 changed an internal file layout.",
+"Updated to match.",
+"Keeps 19 working."
+],
+"pgagroal#1081": [
+"On macOS new connections inherited non-blocking mode.",
+"Make them blocking.",
+"Connections behaved wrongly."
+],
+"pgagroal#1077": [
+"Processes used each other's file descriptor numbers.",
+"Each keeps its own.",
+"Bad file descriptor errors."
+],
+"pgexporter#658": [
+"An end-of-life PostgreSQL version was still supported.",
+"Removed version 14.",
+"Less to maintain."
+],
+"grass#7851": [
+"Testing rules were only written for AI agents.",
+"Added a testing guide for people.",
+"Helps contributors."
+],
+"ffcf70e6e4": [
+"A restore succeeded even if writing its recovery settings failed.",
+"Check every write and fail.",
+"The restored server would start wrongly."
+],
+"b684555a7b": [
+"Tests failed because RFC metadata changed upstream.",
+"Updated the expected values.",
+"CI is green."
+],
+"pgexporter#779": [
+"A metric file without a query or column type crashed pgexporter.",
+"Validate both and reject the file with an error.",
+"A config mistake should not crash the service."
+],
+"pgagroal#1183": [
+"Ctrl-C did not stop the benchmark script's current run.",
+"Run it in the foreground.",
+"Developers can stop a run at once."
+],
+"pgagroal#1177": [
+"A hung server made the measurement script wait forever.",
+"Time out, then kill it.",
+"The next run no longer fails."
+],
+"pgexporter#736": [
+"A dashboard panel was broken on PostgreSQL 17 and later.",
+"Use separate queries per version.",
+"Monitoring graphs show data."
+],
+"pgexporter#721": [
+"Numbers too big for an int were silently truncated.",
+"Reject them.",
+"Wrong values get through validation."
+],
+"pgmoneta#1298": [
+"A memory mapping call failed on FreeBSD and OpenBSD.",
+"Pass the portable value.",
+"Works on BSD."
+]
+}
