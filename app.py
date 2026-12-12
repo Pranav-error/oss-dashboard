@@ -13,7 +13,7 @@ OSS = {"pgmoneta", "pgagroal", "pgexporter", "pgvictoria", "mnemosyne-systems", 
        "kubernetes", "fluxcd", "IvorySQL", "bitcoin", "etcd-io", "interviewstreet", "kyverno", "ollama", "openMF",
        "pgopr", "pymc-devs", "root-project", "sktime", "vitessio", "GStreamer"}
 PG_FAMILY = "org:pgmoneta org:pgagroal org:pgexporter org:pgvictoria org:mnemosyne-systems"
-MAIN = {"wrote", "coauthored", "merged", "reviewed", "inreview"}
+MAIN = {"wrote", "coauthored", "merged", "pr", "landed", "reviewed", "inreview"}
 FIRST_WEEK = date(2026, 8, 17)
 SEARCH = """query($q:String!,$endCursor:String){search(query:$q,type:ISSUE,first:50,after:$endCursor){
 pageInfo{hasNextPage endCursor} nodes{

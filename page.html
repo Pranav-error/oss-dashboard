@@ -68,7 +68,7 @@ const sum=k=>D.orgs.reduce((a,o)=>a+o[k],0);
 const NAME={interviewstreet:'HackerRank',postgres:'PostgreSQL',vitessio:'Vitess','etcd-io':'etcd',openMF:'Mifos',OSGeo:'GRASS GIS'};
 const nm=o=>NAME[o]||o;
 const LABEL={wrote:'Commit',coauthored:'Co-wrote',merged:'Merged',reviewed:'Reviewed',inreview:'In review',prcommit:'PR commit',pr:'PR merged',landed:'PR landed',closed:'PR closed',issue:'Issue',commented:'Commented'};
-const MAIN=['wrote','coauthored','merged','reviewed','inreview'];
+const MAIN=['wrote','coauthored','merged','pr','landed','reviewed','inreview'];
 const spark=o=>{const m=Math.max(...o.weeks,1);return `<svg class="sp" viewBox="0 0 ${o.weeks.length*10} 34" preserveAspectRatio="none" role="img" aria-label="Commits per week since 17 August">${o.weeks.map((n,i)=>`<rect x="${i*10}" y="${33-n/m*32}" width="8" height="${n/m*32+1}" fill="${n?'#0b6e5f':'#d5dfdc'}"/>`).join('')}</svg>`};
 const S=[['wrote','w','commits'],['coauthored','c','co-wrote'],['co','c','co-wrote'],['prs','m','my PRs merged'],['merged','m','merged for others'],['reviewed','r','reviewed'],['inreview','c','in review'],['issue','','issues'],['commented','r','comments']];
 const stat=o=>`<div class="stat">${S.filter(([k])=>o[k]).map(([k,c,l])=>`<span class="${c}"><b>${o[k]}</b> ${l}</span>`).join('')}</div>`;
