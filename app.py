@@ -169,7 +169,7 @@ def build(items, today):
             w = (date.fromisoformat(i["day"]) - FIRST_WEEK).days // 7
             if i["kind"] == "wrote" and 0 <= w < n_weeks:
                 weeks[w] += 1
-        orgs.append(dict(name=name, what="", wrote=count("wrote"), co=count("coauthored"), merged=count("merged"),
+        orgs.append(dict(name=name, what="", wrote=count("wrote"), co=count("coauthored"), merged=count("merged"), prs=count("pr") + count("landed"),
                          reviewed=count("reviewed"), inreview=count("inreview"), prcommit=count("prcommit"),
                          issue=count("issue"), commented=count("commented"), weeks=weeks))
     orgs.sort(key=lambda o: (o["name"] != "pgmoneta", o["name"] != "postgres", -o["wrote"] - o["merged"], o["name"]))

@@ -67,10 +67,10 @@ const day=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',mont
 const sum=k=>D.orgs.reduce((a,o)=>a+o[k],0);
 const NAME={interviewstreet:'HackerRank',postgres:'PostgreSQL',vitessio:'Vitess','etcd-io':'etcd',openMF:'Mifos',OSGeo:'GRASS GIS'};
 const nm=o=>NAME[o]||o;
-const LABEL={wrote:'Commit',coauthored:'Co-wrote',merged:'Merged',reviewed:'Reviewed',inreview:'In review',prcommit:'PR commit',pr:'PR merged',landed:'Landed',closed:'PR closed',issue:'Issue',commented:'Commented'};
+const LABEL={wrote:'Commit',coauthored:'Co-wrote',merged:'Merged',reviewed:'Reviewed',inreview:'In review',prcommit:'PR commit',pr:'PR merged',landed:'PR landed',closed:'PR closed',issue:'Issue',commented:'Commented'};
 const MAIN=['wrote','coauthored','merged','reviewed','inreview'];
 const spark=o=>{const m=Math.max(...o.weeks,1);return `<svg class="sp" viewBox="0 0 ${o.weeks.length*10} 34" preserveAspectRatio="none" role="img" aria-label="Commits per week since 17 August">${o.weeks.map((n,i)=>`<rect x="${i*10}" y="${33-n/m*32}" width="8" height="${n/m*32+1}" fill="${n?'#0b6e5f':'#d5dfdc'}"/>`).join('')}</svg>`};
-const S=[['wrote','w','commits'],['coauthored','c','co-wrote'],['co','c','co-wrote'],['merged','m','merged'],['reviewed','r','reviewed'],['inreview','c','in review'],['issue','','issues'],['commented','r','comments']];
+const S=[['wrote','w','commits'],['coauthored','c','co-wrote'],['co','c','co-wrote'],['prs','m','my PRs merged'],['merged','m','merged for others'],['reviewed','r','reviewed'],['inreview','c','in review'],['issue','','issues'],['commented','r','comments']];
 const stat=o=>`<div class="stat">${S.filter(([k])=>o[k]).map(([k,c,l])=>`<span class="${c}"><b>${o[k]}</b> ${l}</span>`).join('')}</div>`;
 const card=o=>`<button class="card" data-org="${o.name}"><h3>${nm(o.name)}</h3><p>${o.what}</p>${o.wrote?spark(o):''}${stat(o)}</button>`;
 const PG=['pgmoneta','postgres','pgexporter','pgagroal','pgvictoria','mnemosyne-systems','pgopr'];
@@ -81,7 +81,7 @@ function page(){
   const first=(org,k)=>D.items.filter(i=>i.org===org&&i.kind===k).at(-1);
   const road=[[D.items.filter(i=>i.kind==='wrote').at(-1),'First commit lands'],[first('pgmoneta','wrote'),'First pgmoneta commit'],[first('postgres','wrote'),'First PostgreSQL commit'],[D.items.find(i=>i.ref==='c1dd701fb5'),'Tom Lane commits my btree_gist fix'],[D.items.filter(i=>i.kind==='merged').at(-1),'First merge as committer']];
   const sec=(t,s,l)=>l.length?`<h2>${t}<small>${s}</small></h2><div class="grid">${l.map(card).join('')}</div>`:'';
-  $('#app').innerHTML=`<header><div><h1>Raja Sai Pranav: open source</h1><div class="asof">Live from GitHub, as of @ASOF@ <button class="re" data-re>Refresh</button> <span id="st" role="status"></span></div></div><div class="nums"><div class="w"><b>${sum('wrote')}</b>commits on main</div><div class="m"><b>${sum('merged')}</b>merged for others</div><div class="r"><b>${sum('reviewed')}</b>more reviewed</div><div class="c"><b>${sum('inreview')}</b>PRs in review</div></div></header>
+  $('#app').innerHTML=`<header><div><h1>Raja Sai Pranav: open source</h1><div class="asof">Live from GitHub, as of @ASOF@ <button class="re" data-re>Refresh</button> <span id="st" role="status"></span></div></div><div class="nums"><div class="w"><b>${sum('wrote')}</b>commits on main</div><div class="m"><b>${sum('prs')}</b>my PRs merged</div><div class="m"><b>${sum('merged')}</b>merged for others</div><div class="r"><b>${sum('reviewed')}</b>more reviewed</div><div class="c"><b>${sum('inreview')}</b>PRs in review</div></div></header>
 <nav class="road" aria-label="Journey">${road.filter(([i])=>i).map(([i,t])=>`<a href="${i.url}" target="_blank" rel="noopener"><span class="d">${day(i.day)}</span><span class="t">${t}</span><small>${nm(i.org)}</small></a>`).join('')}</nav>`
   +sec('PostgreSQL and its tools','commits on main',pg)+sec('Other projects','commits on main',other)+sec('In progress','open PRs, issues and reviews',rev);
 }
