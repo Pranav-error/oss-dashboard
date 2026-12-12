@@ -2143,5 +2143,80 @@
 "A memory mapping call failed on FreeBSD and OpenBSD.",
 "Pass the portable value.",
 "Works on BSD."
+],
+"86227e7a57": [
+"The same fix had been committed twice, leaving a duplicate test that broke the build.",
+"Reverted the second commit.",
+"The main branch builds again."
+],
+"pgagroal#1138": [
+"Parts of a setting name given to conf set had no length limit.",
+"Bound each part.",
+"Stops a long name overflowing memory."
+],
+"pgagroal#1181": [
+"A huge chunk length in an HTTP reply could wrap around the size check.",
+"Check it without overflowing.",
+"Bad input could read out of bounds."
+],
+"pgagroal#1193": [
+"A check for an empty statement name was the wrong way round.",
+"Inverted it.",
+"Prepared statement tracking works."
+],
+"pgexporter#678": [
+"The test image installed the Intel package on ARM machines.",
+"Pick the package for the machine's type.",
+"Tests run on ARM."
+],
+"pgexporter#734": [
+"An HTTP error path freed the same memory twice.",
+"Free it in one place.",
+"Double free."
+],
+"pgexporter#754": [
+"An empty folder path was indexed one position before its start.",
+"Skip empty paths.",
+"Out-of-bounds read."
+],
+"pgexporter#777": [
+"Removing items from a queue leaked their tags.",
+"Free tags that are not handed back.",
+"Memory leak."
+],
+"pgexporter#781": [
+"Invalid input could change a JSON object's type before being rejected.",
+"Validate first, then change.",
+"A failed call leaves the object untouched."
+],
+"pgmoneta#1140": [
+"No alert metrics for monitoring.",
+"Added Prometheus alert metrics.",
+"Operators get warned of problems."
+],
+"pgmoneta#1771": [
+"A failed backup scan looked like \"no backups\", so WAL cleanup carried on.",
+"Treat the failure as an error.",
+"Could delete WAL that backups still need."
+],
+"pgmoneta#1883": [
+"A crafted archive entry could write files outside the target folder.",
+"Turn on path and link protections when extracting.",
+"Security: path traversal."
+],
+"pgmoneta#1923": [
+"An error path could follow a NULL pointer and broke CI.",
+"Added the checks.",
+"No crash, CI is green."
+],
+"pgmoneta#1925": [
+"Bad lines in a backup manifest were skipped instead of failing.",
+"Treat them as errors and check the inputs.",
+"A damaged backup must not pass."
+],
+"pgvictoria#120": [
+"Queue tags leaked, and data was read without the lock.",
+"Free them and read under the lock.",
+"Leak and race condition."
 ]
 }
