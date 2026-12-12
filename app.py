@@ -150,14 +150,18 @@ def describe(items, old):
         i["note"], i["size"] = saved.get(i["url"], ("", ""))
 
 
-def build(items, today):
-    """Turn the flat list into what the page draws."""
+def mark_landed(items):
     norm = lambda t: " ".join(t.lower().split())
     landed = {(i["org"], norm(i["title"])) for i in items if i["kind"] == "wrote"}
     for i in items:
         # these projects often close a PR after putting its commit on main
         if i["kind"] == "closed" and (i["org"], norm(i["title"])) in landed:
             i["kind"] = "landed"
+
+
+def build(items, today):
+    """Turn the flat list into what the page draws."""
+    mark_landed(items)
     items.sort(key=lambda i: i["day"], reverse=True)
     orgs = []
     n_weeks = (today - FIRST_WEEK).days // 7 + 1
@@ -197,6 +201,7 @@ def render(data, version, static=False):
 
 def gather(old):
     items = collect()
+    mark_landed(items)
     describe(items, old)
     return build(items, date.today())
 
