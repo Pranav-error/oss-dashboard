@@ -2218,5 +2218,885 @@
 "Queue tags leaked, and data was read without the lock.",
 "Free them and read under the lock.",
 "Leak and race condition."
+],
+"pgmoneta#1843": [
+"Migrating a pgBackRest repository with zstd files failed: they end in .zst and only .zstd was accepted.",
+"Accept .zst too, and log unknown suffixes.",
+"Users can migrate their existing backups."
+],
+"cisys#187": [
+"A date far outside PostgreSQL's range made two API calls answer with a server error.",
+"Reject years outside 1 to 9999 with a bad-request error.",
+"Bad input should not look like a server failure."
+],
+"pgagroal#1144": [
+"IPv4 access rules did not compare the full network prefix.",
+"Compare addresses using the netmask.",
+"Access rules decide who may connect, so they must match exactly."
+],
+"billetsys#236": [
+"Importing tickets from CSV ignored the time-zone offset in the creation date.",
+"Convert the time into the server's time zone.",
+"Imported tickets show the correct time."
+],
+"orangu#454": [
+"A model file header with a huge tensor shape overflowed the size calculation.",
+"Use checked multiplication and return a normal error.",
+"A bad file could crash the program or be wrongly accepted."
+],
+"pgagroal#1116": [
+"Long client-supplied names overflowed fixed-size fields.",
+"Added a bounded copy and used it for name, user and database.",
+"A client could overwrite memory in the pooler."
+],
+"cisys#138": [
+"The CI system had no way to set up this kind of code report.",
+"Added the report type and a Settings > Reports admin page.",
+"Admins can configure reports from the UI."
+],
+"pgmoneta#1680": [
+"On PostgreSQL 18 the WAL reader used the old item size and misread everything after it.",
+"Use the new 16-byte size.",
+"A backup tool must read WAL correctly on new versions."
+],
+"pgmoneta#1674": [
+"Two WAL record types were described wrongly and one left a pointer to freed memory.",
+"Read the fields in PostgreSQL's order and keep the buffer.",
+"The WAL inspection output is now correct and safe."
+],
+"cisys#127": [
+"A project named audit could be created but never opened.",
+"Reserve that name.",
+"Its address clashed with the audit log page."
+],
+"cisys#115": [
+"Caches were lost between builds.",
+"Keep a cache directory for each project.",
+"Later builds can reuse downloaded files."
+],
+"cisys#114": [
+"The CI system could not produce reports after a build.",
+"Added a reports section, a plug-in interface and a list report.",
+"Users see results without changing the build outcome."
+],
+"cisys#112": [
+"Manual builds cloned the whole repository every time.",
+"Added an option to use the local mirror.",
+"Faster manual builds and less load."
+],
+"orangu#365": [
+"Resuming a saved session from the command line was ignored.",
+"Use the saved conversation and save it back.",
+"Scripts and CI can continue a session."
+],
+"pgmoneta#1659": [
+"The new PostgreSQL version was not tested.",
+"Added PostgreSQL 19 to testing.",
+"Problems show up before users hit them."
+],
+"orangu#364": [
+"The automatic review command could not run without a screen.",
+"Run it headless and exit non-zero for a rejected patch.",
+"CI can block a bad change."
+],
+"pgmoneta#1657": [
+"A stricter checksum check broke two WAL tests.",
+"Updated the tests to compare correctly.",
+"Kept the test suite passing."
+],
+"pgmoneta#1656": [
+"Test data for a WAL page that continues a record was not marked as such.",
+"Marked the continuation page in the tests.",
+"Tests match the real WAL format."
+],
+"cisys#91": [
+"A failed Docker build left its image behind.",
+"Track the last step image and remove it.",
+"The build server's disk does not fill up."
+],
+"pgmoneta#1640": [
+"Backups stored only in Google Cloud Storage were all marked invalid on their first verify.",
+"Check the objects in the bucket, as for Azure.",
+"Good backups were reported as broken."
+],
+"pgmoneta#1636": [
+"Uploading to Azure read the whole file into memory, about 3 GB for a 1 GB file.",
+"Stream the file instead.",
+"Large backups no longer exhaust memory."
+],
+"cisys#83": [
+"A failed Docker build left a stopped container behind.",
+"Pass the force-remove option.",
+"No leftover containers on every failure."
+],
+"pgmoneta#1634": [
+"When the remote disk was full, WAL streaming stalled without any error.",
+"Check every write and fail loudly.",
+"You must know when WAL is not being saved."
+],
+"pgmoneta#1632": [
+"Failed SSH uploads were reported as successful, and tablespaces were not uploaded properly.",
+"Check every result and upload tablespaces.",
+"A false \"success\" means data loss at restore time."
+],
+"pgmoneta#1629": [
+"The test S3 server lacked versioning and Object Lock.",
+"Switched tests to versitygw.",
+"Those features can now be tested."
+],
+"pgmoneta#1628": [
+"Deleting backups from S3 failed because a required checksum header was missing.",
+"Send Content-MD5.",
+"Delete works on AWS-compatible storage."
+],
+"pgmoneta#1627": [
+"Every S3 request sent the Host header twice, which servers must reject.",
+"Add it only if not already there.",
+"S3 works with standard servers."
+],
+"pgmoneta#1604": [
+"Tests that expect an error could not be written as integration tests.",
+"Added a negative integration test type.",
+"Failure paths can be tested."
+],
+"pgmoneta#1598": [
+"Compression followed tablespace links and processed files twice, breaking incremental backups.",
+"Do not follow symlinked directories.",
+"Incremental backups with tablespaces work."
+],
+"pgmoneta#1578": [
+"Code checked for NULL where it can never be NULL.",
+"Removed the dead checks.",
+"Clean static analysis."
+],
+"pgmoneta#1577": [
+"A leftover NULL check that can never trigger.",
+"Removed it.",
+"Clean static analysis."
+],
+"pgmoneta#1572": [
+"Deep verify only checked that backups combine, not that the result is good.",
+"Verify the rebuilt pages.",
+"Catches damage before you need the restore."
+],
+"pgmoneta#1570": [
+"One test left broken backups behind and made another test fail.",
+"Reset the backup store after it.",
+"Tests no longer depend on order."
+],
+"pgmoneta#1550": [
+"After a table was truncated, the incremental backup kept a stale visibility map.",
+"Convert the limit to map pages and mark the last page changed.",
+"A restored database could return wrong results."
+],
+"pgmoneta#1548": [
+"On PostgreSQL 14 to 16, incremental backups missed visibility map changes.",
+"Mark that page changed when heap rows change it.",
+"Restored data could give wrong query results."
+],
+"pgmoneta#1546": [
+"Every bzip2 incremental backup failed because it used an empty structure.",
+"Use the real backup object.",
+"The feature works."
+],
+"pgmoneta#1539": [
+"Some log messages had wrong format arguments.",
+"Turned on compiler format checking and fixed each case.",
+"Wrong formats can print garbage or crash."
+],
+"pgvictoria#96": [
+"Some log messages had wrong format arguments.",
+"Turned on compiler format checking and fixed each case.",
+"Wrong formats can print garbage or crash."
+],
+"pgexporter#674": [
+"Some log messages had wrong format arguments.",
+"Turned on compiler format checking and fixed each case.",
+"Wrong formats can print garbage or crash."
+],
+"pgmoneta#1537": [
+"A number format broke the macOS build.",
+"Use the portable 64-bit format.",
+"macOS builds again."
+],
+"pgmoneta#1536": [
+"A restore point name containing % was used as a format string and crashed the WAL tool.",
+"Pass it as data, with format checking on.",
+"Classic format-string crash."
+],
+"pgmoneta#1535": [
+"Release builds drop asserts, so a bad WAL record read past its end.",
+"Reject it as invalid, as PostgreSQL does.",
+"Found by my WAL fuzzer."
+],
+"pgmoneta#1531": [
+"WAL converted to PostgreSQL 19 used the beta3 record layout.",
+"Keep the record as the final version expects.",
+"Upgraded WAL must be readable."
+],
+"pgmoneta#1528": [
+"A WAL record continuing into the next segment was read wrongly.",
+"Read the rest page by page.",
+"Missing WAL records mean stale restored rows."
+],
+"pgmoneta#1521": [
+"Two definitions of the same structure broke the build of main.",
+"Use the one shared definition.",
+"Main builds again."
+],
+"pgmoneta#1519": [
+"Changing the encryption setting made old backups unreadable.",
+"Store the mode in a header byte and read it from there.",
+"Each file describes itself."
+],
+"pgagroal#1088": [
+"Every access-rule error reported line 0.",
+"Set the line number again.",
+"Users can find the bad line."
+],
+"pgexporter#666": [
+"Metric values had dots replaced, so 1.04 was exported as 1.",
+"Stop treating values as names.",
+"Monitoring showed wrong numbers."
+],
+"pgexporter#662": [
+"Pre-release PostgreSQL versions were read as version 0.",
+"Accept a major number alone.",
+"Most queries were skipped on betas."
+],
+"pgvictoria#94": [
+"The admin tool crashed when the master key was missing and -P was used.",
+"Do not free memory it does not own.",
+"Clear error instead of a crash."
+],
+"pgexporter#660": [
+"The admin tool crashed when the master key was missing and -P was used.",
+"Do not free memory it does not own.",
+"Clear error instead of a crash."
+],
+"pgagroal#1083": [
+"The admin tool crashed when the master key was missing and -P was used.",
+"Do not free memory it does not own.",
+"Clear error instead of a crash."
+],
+"pgmoneta#1516": [
+"The admin tool crashed when the master key was missing and -P was used.",
+"Do not free memory it does not own.",
+"Clear error instead of a crash."
+],
+"pgmoneta#1514": [
+"Filtering records out of WAL could be undone by later records, losing rows meant to be kept.",
+"Refuse to filter in those cases.",
+"Silent data loss is worse than an error."
+],
+"pgmoneta#1504": [
+"Two tests repeated the same disk-limit trick.",
+"Moved it into one shared header.",
+"Less duplicated test code."
+],
+"pgmoneta#1499": [
+"A background job that died stayed unfinished forever.",
+"Mark it as failed.",
+"Users see the true state."
+],
+"pgmoneta#1487": [
+"A failed encryption without workers was reported as success.",
+"Fail the operation.",
+"You must not believe a file is encrypted when it is not."
+],
+"pgmoneta#1485": [
+"Streaming stopped where a timeline ended, after a failover.",
+"Follow the next timeline.",
+"WAL keeps being saved after promotion."
+],
+"pgmoneta#1482": [
+"A CI run sometimes hung with no clue why.",
+"Record what the stalled run is waiting on.",
+"Evidence before guessing."
+],
+"pgmoneta#1479": [
+"Verify passed even when a file was missing or unreadable.",
+"Fail the verify.",
+"A false pass is dangerous."
+],
+"pgmoneta#1477": [
+"Restore recovery targets were never applied.",
+"Write them at the right step.",
+"Point-in-time recovery works."
+],
+"pgmoneta#1475": [
+"PostgreSQL 15 database records were described with the wrong layout.",
+"Use the 15 layout from version 15.",
+"Correct WAL output."
+],
+"pgmoneta#1468": [
+"A missing WAL segment did not fail an incremental backup.",
+"Fail it.",
+"The backup would be incomplete."
+],
+"pgmoneta#1462": [
+"A failed verify did not say which files failed.",
+"List them.",
+"Faster diagnosis."
+],
+"pgmoneta#1460": [
+"Restoring an uncompressed backup dropped pg_control and config files.",
+"Keep them.",
+"The restored server can start."
+],
+"pgmoneta#1457": [
+"Without permission the incremental backup failed late.",
+"Check the permission at the start.",
+"Fail early with a clear reason."
+],
+"pgmoneta#1455": [
+"A filtered WAL file was kept even if writing it failed.",
+"Remove it on failure.",
+"No truncated WAL."
+],
+"pgmoneta#1453": [
+"Records after a continued record were skipped.",
+"Fixed the position calculation.",
+"Missing records mean missing data."
+],
+"pgmoneta#1449": [
+"Fixed socket buffer sizes disabled TCP auto-tuning and tests hung.",
+"Stop fixing the sizes.",
+"The cause of the CI hangs."
+],
+"pgmoneta#1447": [
+"A record whose header crosses a page got the wrong position.",
+"Use where the record really starts.",
+"Correct WAL positions."
+],
+"pgmoneta#1446": [
+"A broken tar archive was reported as successful.",
+"Fail when it cannot be completed.",
+"No silently damaged archives."
+],
+"pgmoneta#1442": [
+"A half-written timeline history file stayed forever.",
+"Delete it when the write fails.",
+"It would never be fetched again."
+],
+"pgmoneta#1440": [
+"The PostgreSQL 15 test user lacked permission for a new function.",
+"Grant it in the test setup.",
+"Tests pass for the right reason."
+],
+"pgmoneta#1438": [
+"An incremental backup made three round trips for every block.",
+"Fetch many blocks in one call.",
+"Much faster over a network (10x at 2 ms)."
+],
+"pgmoneta#1437": [
+"A failed close leaked about 2.7 MB.",
+"Free the stream on failure.",
+"No leak in a long-running server."
+],
+"pgmoneta#1436": [
+"The macOS build failed on a missing include.",
+"Added it.",
+"macOS builds again."
+],
+"pgmoneta#1433": [
+"A restore succeeded even if writing its recovery settings failed.",
+"Check every write and fail.",
+"The restored server would start wrongly."
+],
+"pgmoneta#1430": [
+"Write errors on backup_label and rebuilt files went unnoticed.",
+"Check the close and fail.",
+"A truncated file must not pass as a good backup."
+],
+"pgmoneta#1429": [
+"A backup succeeded even if its own metadata files failed to write.",
+"Check flush, sync and close.",
+"The backup could not be trusted or restored."
+],
+"pgmoneta#1428": [
+"A failed final write during encryption left a short file, and the original was deleted.",
+"Check the close before deleting anything.",
+"This could lose the only copy."
+],
+"pgmoneta#1427": [
+"A failed write still renamed a partial WAL segment as complete.",
+"Keep it partial and report the error.",
+"A truncated WAL breaks recovery."
+],
+"pgmoneta#1426": [
+"The close error of streamed files was ignored.",
+"Return and check it.",
+"A truncated file could sit inside a full backup."
+],
+"pgmoneta#1425": [
+"A received tar file that failed to close was extracted as complete.",
+"Fail the backup.",
+"Silent data loss."
+],
+"pgmoneta#1415": [
+"Failed decompression writes were reported as success, then the source was deleted.",
+"Check the close first.",
+"This could lose data."
+],
+"pgmoneta#1414": [
+"A PostgreSQL 14 to 16 incremental could succeed with truncated files.",
+"Fail it on close errors.",
+"A backup that says success must be complete."
+],
+"pgmoneta#1412": [
+"After a read error, bzip2 still compressed data into a file about to be deleted.",
+"Abandon the stream.",
+"No wasted work on the error path."
+],
+"pgmoneta#1411": [
+"A failed final write in compression was reported as success and the source deleted.",
+"Check flush and close.",
+"This could lose data."
+],
+"pgmoneta#1407": [
+"Restoring lz4 files failed for empty files and large ones.",
+"Fixed both cases.",
+"The restore works."
+],
+"pgmoneta#1404": [
+"Each backup added one more link in a chain until files could not be opened.",
+"Link straight to the real file.",
+"Long-running backup sets keep working."
+],
+"pgmoneta#1402": [
+"A killed backup process kept the server locked until a restart.",
+"Record the owner and release the lock when it dies.",
+"Backups do not stop silently."
+],
+"pgmoneta_ext#40": [
+"A test expected the old output format and always failed.",
+"Updated the test.",
+"Tests are meaningful again."
+],
+"pgmoneta_ext#38": [
+"The build failed when manual tools were missing.",
+"Skip the manual instead.",
+"Easier to build."
+],
+"pgvictoria#92": [
+"An indented config line made trimming write past the buffer.",
+"Use the safe version of the function.",
+"Memory corruption from a config file."
+],
+"pgmoneta#1398": [
+"Empty lz4 blocks were treated as errors on restore.",
+"Only negative results are errors.",
+"The restored server could not start."
+],
+"pgmoneta#1396": [
+"Encrypted, uncompressed WAL files were not recognised.",
+"Accept that name.",
+"Incremental backup waited forever."
+],
+"pgmoneta#1392": [
+"Unlogged tables' useless data files were copied.",
+"Copy only the initial fork, as pg_basebackup does.",
+"Smaller and correct backups."
+],
+"pgexporter#636": [
+"A cache lock was taken twice and only worked by accident.",
+"Fixed the locking.",
+"Concurrency bug waiting to happen."
+],
+"pgexporter#634": [
+"A symlink target was terminated one byte too far.",
+"Fixed the index and checked the result.",
+"Buffer overflow."
+],
+"pgvictoria#90": [
+"A symlink target was terminated one byte too far.",
+"Terminate correctly.",
+"Buffer overflow."
+],
+"gnuradio#8228": [
+"An empty symbol table looked valid and failed only when run.",
+"Mark the block invalid in the editor.",
+"Users see the mistake early."
+],
+"pgmoneta#1389": [
+"A refused second backup released the running one's lock.",
+"Release only a lock you took.",
+"A delete could remove the parent of a running backup."
+],
+"pgmoneta#1387": [
+"A failed file listing still produced a \"successful\" backup with no data.",
+"Fail the backup.",
+"That backup could never be restored."
+],
+"pgmoneta#1385": [
+"A symlink target was terminated one byte too far.",
+"Terminate correctly and reject a full buffer.",
+"Buffer overflow."
+],
+"pgmoneta#1382": [
+"File sizes were asked for one by one although already known.",
+"Use the listing's sizes.",
+"Fewer queries, faster backup."
+],
+"pgmoneta_ext#36": [
+"The extension could read only one block per call.",
+"Added a function that reads many.",
+"Removes most network round trips."
+],
+"pgmoneta#1379": [
+"A slow spread checkpoint dominated backup time.",
+"Use a fast checkpoint, as full backups do.",
+"Faster incremental backups."
+],
+"pgmoneta#1377": [
+"Incremental backups copied files that a normal base backup leaves out.",
+"Exclude the same files.",
+"Restored server starts cleanly."
+],
+"pgmoneta#1375": [
+"Two backups in the same second shared a name; the failure deleted the finished one.",
+"Wait for an unused name.",
+"A completed backup could be destroyed."
+],
+"pgmoneta#1373": [
+"Retention marked old backups but never deleted them.",
+"Fixed the double locking.",
+"Disks filled up."
+],
+"pgmoneta#1370": [
+"A backup waited forever if WAL streaming had stopped.",
+"Stop with an error; also fixed the busy loop.",
+"No hung backups."
+],
+"pgmoneta#1368": [
+"A closed connection was read as \"no data yet\", retrying forever.",
+"Treat it as an error.",
+"WAL streaming silently stopped."
+],
+"pgmoneta#1366": [
+"The WAL receiver held back the last message until more data arrived.",
+"Process complete messages at once.",
+"WAL is saved without delay."
+],
+"pgmoneta#1365": [
+"WAL summary started at the checkpoint, not the redo point, so changed blocks were in neither backup.",
+"Start at the parent's START WAL LOCATION.",
+"Silent data loss: 7/10 runs before, 0/10 after."
+],
+"pgmoneta#1362": [
+"New files were recorded as unchanged, so there was nothing to restore them from.",
+"Copy new files in full.",
+"Files could be missing after restore."
+],
+"pgmoneta#1361": [
+"Reads over about 32 KB were silently cut off and failed.",
+"Decode the whole response.",
+"Incremental backup works on real files."
+],
+"pgmoneta#1360": [
+"Items were counted as bytes, shifting every block in incremental files.",
+"Count bytes.",
+"Restored data would be wrong."
+],
+"pgmoneta#1328": [
+"The command-line tool exited with success even when the operation failed.",
+"Return the real outcome in the exit code.",
+"Scripts can detect a failed backup."
+],
+"pgvictoria#78": [
+"A long configuration line overflowed two 128-byte buffers.",
+"Bounded the writes.",
+"Stack overflow from a config file."
+],
+"pgexporter#618": [
+"A long configuration line overflowed two 128-byte buffers.",
+"Bounded the writes.",
+"Stack overflow from a config file."
+],
+"gnuradio#8197": [
+"A maths test failed by one tiny rounding step.",
+"Relaxed that one tolerance.",
+"Removes a false failure."
+],
+"flux2#6061": [
+"Two unused fields in an install command.",
+"Removed them.",
+"Cleaner code; no behaviour change."
+],
+"pgagroal#1014": [
+"A log line could be NULL.",
+"Check it first; ported from pgmoneta.",
+"No crash."
+],
+"pgagroal#1013": [
+"Memory growth results were used without a check.",
+"Check them.",
+"No crash."
+],
+"gnuradio#8181": [
+"A random-noise test failed too often.",
+"Relaxed the tolerance to what the data allows.",
+"Removes a flaky test."
+],
+"pgmoneta#1259": [
+"A log line could be NULL.",
+"Check it first.",
+"No crash."
+],
+"pgagroal#1005": [
+"A maximum-length password wrote one byte past the buffer.",
+"Stop one character earlier.",
+"Stack overflow."
+],
+"gnuradio#8177": [
+"A function had once stopped working and no test noticed.",
+"Added a test.",
+"It cannot break silently again."
+],
+"pgagroal#1003": [
+"Allocations were used in pointer maths without a check.",
+"Check them.",
+"No crash."
+],
+"pgagroal#1002": [
+"Appending to the users file relied on an implicit position.",
+"Reposition explicitly.",
+"Safer file writing."
+],
+"pgmoneta#1252": [
+"Text-to-number conversions were trusted blindly.",
+"Validate them.",
+"Bad input is rejected."
+],
+"pgagroal#1001": [
+"An error after success could free the same memory twice.",
+"Clear pointers after freeing.",
+"Double free."
+],
+"pgmoneta#1244": [
+"The macOS build failed on a missing include.",
+"Added it.",
+"macOS builds."
+],
+"pgmoneta#1242": [
+"The wrong user's credentials could be picked, reading past the array.",
+"Fixed the index and handled not found.",
+"Security bug."
+],
+"website#57065": [
+"Links in the Chinese docs returned 404.",
+"Fixed them.",
+"Working docs."
+],
+"website#57064": [
+"Feature-gate cross links returned 404.",
+"Fixed them.",
+"Working docs."
+],
+"billetsys#237": [
+"Support staff could not export the ticket list. An earlier contributor had started this in #195 but it had gone stale.",
+"I took over #195 (their authorship stays on the commit), rebased it on the current main and finished it: a CSV export of the ticket list for superusers and for support users, 7 files.",
+"Users can take their ticket data out as a spreadsheet, and a stalled contribution got finished rather than dropped."
+],
+"orangu#455": [
+"The project keeps a list of contributors, and I was not on it yet.",
+"Added my name to the AUTHORS file and to the acknowledgements page (2 lines), for issue #454.",
+"Housekeeping: credit for my contributions to orangu."
+],
+"pgmoneta#1764": [
+"The Azure restore error codes (3200-3204) overlapped with the codes the job errors already use, so two different errors could carry the same number.",
+"Moved the Azure restore codes to 3400-3404, a range nobody uses. Nothing else referred to the numbers, so it was a 5-line change in one header.",
+"Every error needs its own code, or the client cannot tell which one happened."
+],
+"pgmoneta#1569": [
+"The normal verify of an incremental backup checks the chain's metadata and each file's hash, but never checks that the chain can really be rebuilt into a full backup.",
+"Added an opt-in --deep option to verify that actually reconstructs the chain (CLI, management protocol and verify code, 8 files). Off by default, since it is slower.",
+"A backup you cannot restore is worthless; this proves it can be."
+],
+"pgmoneta#1508": [
+"The retention loops for weeks, months and years logged the wrong backup label, because they used the loop counter j instead of the index k of the backup being kept.",
+"Changed the log lines to print the kept backup (3 lines in wf_retention.c).",
+"Wrong logs mislead you when you debug why a backup was kept or deleted."
+],
+"pgmoneta#1506": [
+"Weekly retention kept the wrong weeks. Each week's target Monday was worked out from a date that earlier loops had already moved back, so the subtraction counted twice.",
+"One-line fix in mark_retention() so each week's Monday is calculated from the right starting date.",
+"Retention decides which backups are deleted. Keeping the wrong ones means losing the backups you wanted."
+],
+"pgexporter#626": [
+"SCRAM login checks compared the password proof with plain memcmp, which stops at the first differing byte, so the time it takes can leak how much of a guess was right.",
+"Switched to CRYPTO_memcmp, which always takes the same time (4 lines in security.c).",
+"Closes a timing side channel in authentication."
+],
+"pgmoneta#1339": [
+"pgmoneta_extract_message() trusted a 4-byte length read straight from the network without checking it against the buffer. Two different bugs came from that one unchecked read.",
+"Added bounds checks on the length field (18 lines in utils.c).",
+"A bad or hostile message could make the server read past its buffer, so this is a safety fix for network input."
+],
+"pgagroal#1066": [
+"The Prometheus format wants \"# HELP\" and \"# TYPE\" with a space. pgagroal wrote \"#HELP\" and \"#TYPE\" in all 130 places, and its own parser expected the same wrong form.",
+"Fixed the generator and the parser (about 130 lines in 2 files).",
+"Strict Prometheus tools could reject or ignore the metric descriptions."
+],
+"pgmoneta#1335": [
+"The bind_host port went into a fixed buffer with plain snprintf. The config checks only that a port is not zero, so a huge port value could overflow or be cut off.",
+"Used pgmoneta_snprintf for the port buffer (1 line in network.c).",
+"A bad config value should not be able to break memory handling."
+],
+"pgagroal#1064": [
+"Same problem in pgagroal: the port is only checked for being above zero, and was written into fixed buffers with plain snprintf.",
+"Used pgagroal_snprintf for the port-string buffers (3 lines in 2 files).",
+"A bad config value should not be able to break memory handling."
+],
+"grass#7943": [
+"The GRASS functions that format northing, easting and resolution used buffers that were too small for sprintf(\"%.8f\") on very large numbers, a possible overflow.",
+"Made the buffers at least 320 bytes in 5 files (where.c, wind_format.c, map_info.c and others).",
+"Prevents a buffer overflow in a core GIS library."
+],
+"pgmoneta#1315": [
+"wal_summary.c calls mkdtemp() but did not include the header that declares it, so the macOS build failed on main.",
+"Added the missing unistd.h include (1 line).",
+"Fixes the build for everyone on macOS."
+],
+"pgmoneta#1308": [
+"An issue claimed two bugs in archive.c: a NULL dereference and a file descriptor leak on an error path. I checked both against current main first.",
+"Guarded the NULL case and closed the leaked descriptor (10 lines in archive.c).",
+"Error paths are where leaks and crashes hide; a failed archive should not crash or leak."
+],
+"pgvictoria#76": [
+"The tests for append_double covered few cases and append_bool had no test, so NAN, infinity and negative truncation were never exercised.",
+"Added corner-case tests for both (64 lines in test_utils.c).",
+"Tests make sure the helpers keep working when someone changes them later."
+],
+"pgmoneta#1306": [
+"Three nearby cases in append_bool, append_ullong and append_double had no tests (special values and truncation).",
+"Added 94 lines of corner-case tests in test_utils.c.",
+"Same idea as the pgvictoria tests: lock the behaviour in with tests."
+],
+"pgagroal#1052": [
+"pgagroal_extract_message() used the length from the wire unchecked: a negative length stopped it from moving forward, and the same length sized both the allocation and the copy without being compared to what remained.",
+"Added bounds checks and tests (132 lines in utils.c and test_utils.c).",
+"Stops bad network input from causing a hang or a memory overrun."
+],
+"pgmoneta#1291": [
+"pgmoneta_rfile_create() used its allocation without checking it, and pgmoneta_rfile_initialize() passed an unchecked malloc result to fread.",
+"Added checks on the allocations (16 lines in rfile.c).",
+"If memory runs out, it now fails cleanly instead of crashing."
+],
+"pgagroal#1041": [
+"Twelve small functions in value.c each built their string by hand in a fixed buffer.",
+"Replaced them with the shared format_and_append helper (13 lines added, 48 removed).",
+"Less code, and no fixed buffers to overflow."
+],
+"pgagroal#1036": [
+"list_limits built the alias column with strcat into a 512-byte stack buffer, with nothing limiting the loop, so many aliases could overflow it.",
+"Used the safe append helpers instead (10 lines in cli.c).",
+"Removes a possible stack overflow."
+],
+"pgagroal#1032": [
+"Jesper asked that pgagroal, pgmoneta and pgexporter share the same helpers (see pgexporter#595). pgagroal lacked append_double, append_double_precision and append_bool.",
+"Added the three helpers with tests (142 lines in 3 files).",
+"The projects stay consistent, so a fix in one can be copied to the others."
+],
+"pgagroal#1030": [
+"After the truncation fix in #1028, nothing tested the case that had broken: the largest value of each number type.",
+"Added test_utils_append_numbers for int, ulong and ullong (41 lines).",
+"Makes sure the bug cannot quietly come back."
+],
+"pgagroal#1028": [
+"The number helpers passed the digit count where snprintf wants the buffer size, so each was one byte short and dropped the last digit of the largest value.",
+"Sized the buffers with sizeof (20 lines added, 25 removed in utils.c).",
+"Without this, the biggest numbers printed wrongly."
+],
+"pgagroal#1026": [
+"create_response() in admin.c never closed the users file, so all four callers leaked a file handle. The strtok result was also unchecked.",
+"Closed the file on every path and checked strtok (13 lines).",
+"Leaked handles add up in a long-running service."
+],
+"jabref#16754": [
+"The four ISIDORE fetcher tests failed before any check ran because isidore.science could not be reached.",
+"Disabled them while the site is unreachable (1 line).",
+"Tests that depend on a dead outside site only block everyone else's PRs."
+],
+"grass#7853": [
+"r.clump hit its clump limit and overflowed an index, which looked like a memory problem. The reporter went looking for a disk-based mode because of that.",
+"Made it stop with a clear message about the clump limit (21 lines in clump.c).",
+"A clear error instead of a confusing overflow."
+],
+"jabref#16667": [
+"The lobid service now returns a different catalogue record for ISBN 9780321356680, so both searchById tests failed on main.",
+"Updated the expected record in the test (4 lines).",
+"The test checks the fetcher again instead of failing on changed outside data."
+],
+"jabref#16663": [
+"The RFC Editor changed two fields for RFC 1945 (the authors list and the info URL), so three test cases failed on main.",
+"Updated the expected values in RfcFetcherTest (2 lines).",
+"Keeps the test suite green when outside data changes."
+],
+"grass#7847": [
+"G_popen_close() waited for the child process but threw away its exit status, so callers could not tell if the child failed. That is one link in why issue #7734 went silent.",
+"Made it return the child's exit status (21 lines in gis.h and popen.c).",
+"Failures of child programs are no longer hidden."
+],
+"grass#7844": [
+"Vect_read_ascii() passed the layer and category it read straight to Vect_cat_set() without checking the range.",
+"Rejected out-of-range categories and added a test (86 lines in 3 files).",
+"Bad input files get an error instead of corrupting data."
+],
+"pgagroal#1007": [
+"The error path in auth_query_get_password used tmsg->kind, but tmsg is still NULL when that label is reached from the write failure, so it crashed.",
+"Guarded the unset tmsg (18 lines in security.c).",
+"A failed write now logs and returns instead of crashing."
+],
+"grass#7841": [
+"When r.stats produced no output, r.coin parsed zero records and nothing noticed.",
+"Made r.coin fail with an error in that case and added a test (27 lines).",
+"An empty result is now reported instead of producing a silent wrong output."
+],
+"pgmoneta#1255": [
+"Part of the warning sweep from #1242. A password read left no room for the string terminator.",
+"Left room for the terminator (2 lines in utils.c).",
+"Prevents a one-byte overflow."
+],
+"pgmoneta#1254": [
+"Part of the #1242 sweep. Allocations used in pointer arithmetic were not checked, so a failed allocation would be used anyway.",
+"Added the checks (11 lines in restore.c and utils.c).",
+"Safe failure when memory runs out."
+],
+"pgmoneta#1253": [
+"Part of the sweep Jesper asked for on #1242. The admin tool appended to the users file without repositioning first. The same code exists in pgmoneta, pgagroal and pgexporter.",
+"Reposition explicitly before appending (14 lines in admin.c).",
+"Appends go where intended, so the users file is not corrupted."
+],
+"pgmoneta#1251": [
+"Continuing the sweep from #1242, per Jesper's request to fix all clang and cppcheck findings. sscanf calls on backup_label had no field width limits.",
+"Bounded the field widths (6 lines in 2 files).",
+"A malformed backup_label cannot overflow the buffers."
+],
+"pgmoneta#1249": [
+"After #1247, there were more places that freed a pointer and left it set, so an error path could free it twice. I had said I would not claim these without reading them through.",
+"Cleared the freed pointers on the remaining error paths (19 lines across 8 files) after reading each one.",
+"Removes double frees."
+],
+"pgmoneta#1248": [
+"add_user and update_user freed their buffers on success, then called functions that jump to the error label, which frees the same pointers again.",
+"Cleared the pointers after freeing (11 lines in admin.c).",
+"Fixes a double free."
+],
+"pgagroal#999": [
+"Cross-port of pgmoneta#1246, requested by Jesper: star_fds allocations in network.c were not checked.",
+"Added the checks (15 lines), plus my name in AUTHORS and the acknowledgements.",
+"The same fix applied to the sibling project."
+],
+"source-controller#2138": [
+"The docs said Azure Buckets could be used with public (anonymous) access, but no Bucket provider works without authentication. An earlier PR (#2137) went the other way and restored anonymous access.",
+"On the maintainers' advice, removed the public-access claim from the docs (4 lines added, 21 removed in buckets.md).",
+"The docs now match what actually works."
+],
+"pgmoneta#1246": [
+"Three places overwrote the only pointer to a buffer with the result of realloc and then used it unchecked. If realloc fails it returns NULL and leaves the old buffer, so each leaked it and then wrote through NULL.",
+"Checked realloc before using it (27 lines across csv.c, memory.c, network.c).",
+"No leak and no crash when memory is short."
 ]
 }

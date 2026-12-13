@@ -67,7 +67,7 @@ const day=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',mont
 const sum=k=>D.orgs.reduce((a,o)=>a+o[k],0);
 const NAME={interviewstreet:'HackerRank',postgres:'PostgreSQL',vitessio:'Vitess','etcd-io':'etcd',openMF:'Mifos',OSGeo:'GRASS GIS'};
 const nm=o=>NAME[o]||o;
-const LABEL={wrote:'Commit',coauthored:'Co-wrote',merged:'Merged',reviewed:'Reviewed',inreview:'In review',prcommit:'PR commit',pr:'PR merged',landed:'PR landed',closed:'PR closed',issue:'Issue',commented:'Commented'};
+const LABEL={wrote:'Commit',coauthored:'Co-wrote',merged:'Merged',reviewed:'Reviewed',inreview:'In review',prcommit:'PR commit',pr:'PR merged',landed:'PR merged (rebased)',closed:'PR closed',issue:'Issue',commented:'Commented'};
 const MAIN=['wrote','coauthored','merged','pr','landed','reviewed','inreview'];
 const spark=o=>{const m=Math.max(...o.weeks,1);return `<svg class="sp" viewBox="0 0 ${o.weeks.length*10} 34" preserveAspectRatio="none" role="img" aria-label="Commits per week since 17 August">${o.weeks.map((n,i)=>`<rect x="${i*10}" y="${33-n/m*32}" width="8" height="${n/m*32+1}" fill="${n?'#0b6e5f':'#d5dfdc'}"/>`).join('')}</svg>`};
 const S=[['wrote','w','commits'],['coauthored','c','co-wrote'],['co','c','co-wrote'],['prs','m','my PRs merged'],['merged','m','merged for others'],['reviewed','r','reviewed'],['inreview','c','in review'],['issue','','issues'],['commented','r','comments']];
@@ -88,11 +88,11 @@ function page(){
 function panel(){
   const o=D.orgs.find(x=>x.name===open),all=D.items.filter(i=>i.org===open);
   const has=k=>all.some(i=>i.kind===k);
-  const tabs=[['main','Highlights'],['all','Everything'],...Object.keys(LABEL).filter(has).map(k=>[k,LABEL[k]])];
+  const tabs=[['main','Highlights'],['all','Everything'],...Object.keys(LABEL).filter(k=>k!=='landed'&&(has(k)||(k==='pr'&&has('landed')))).map(k=>[k,k==='pr'?'My PRs merged':LABEL[k]])];
   $('#top').innerHTML=`<button class="x" data-x>Close (Esc)</button><div class="hop"><button data-hop="-1" aria-label="Previous project">← Previous</button><button data-hop="1" aria-label="Next project">Next →</button></div><h2 id="dh">${nm(o.name)}</h2><p>${o.what}</p>${stat(o)}<div class="filt">${tabs.map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===f}">${l} ${all.filter(i=>inTab(i,k)).length}</button>`).join('')}</div><input class="find" type="search" placeholder="Search titles, numbers or people (press /)" aria-label="Search" value="${esc(q)}">`;
   list();
 }
-function inTab(i,k){return k==='all'||(k==='main'?MAIN.includes(i.kind):i.kind===k)}
+function inTab(i,k){return k==='all'||(k==='pr'?i.kind==='pr'||i.kind==='landed':(k==='main'?MAIN.includes(i.kind):i.kind===k))}
 function list(){
   const its=D.items.filter(i=>i.org===open&&inTab(i,f)&&(i.title+' '+i.ref+' '+i.who+' '+(i.note||'')+' '+(i.size||'')+' '+(i.x||[]).join(' ')).toLowerCase().includes(q.toLowerCase()));
   let h='',m='';
