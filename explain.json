@@ -3098,5 +3098,40 @@
 "Three places overwrote the only pointer to a buffer with the result of realloc and then used it unchecked. If realloc fails it returns NULL and leaves the old buffer, so each leaked it and then wrote through NULL.",
 "Checked realloc before using it (27 lines across csv.c, memory.c, network.c).",
 "No leak and no crash when memory is short."
+],
+"pgvictoria#122": [
+"The postgresql.conf report parser lost quoted values that were empty, such as archive_cleanup_command = ''. A zero length was treated as nothing to keep.",
+"hardikkaurani's fix keeps empty quoted values and adds a test (report.c, test_report.c). I reviewed it and merged it.",
+"The report now shows a setting that is deliberately empty instead of dropping it."
+],
+"pgmoneta#1938": [
+"The JSON append and put functions changed an object's type and allocated memory before checking that the new type and key were allowed.",
+"hardikkaurani's fix validates first and changes the object after (json.c, plus tests). I reviewed it and merged it.",
+"A rejected call now leaves the object untouched."
+],
+"pgmoneta#1929": [
+"The WAL record decoder accepted records with duplicate main-data headers, and added their lengths into a 32-bit total that could wrap around.",
+"hardikkaurani's fix rejects duplicates and widens the total (wal_reader.c, plus 2 files of tests). I reviewed it and merged it.",
+"Malformed or hostile WAL is refused instead of being half-parsed."
+],
+"pgexporter#772": [
+"pgexporter crashed with a heap overflow: the io_timing queries had no column definitions, so it allocated zero bytes and then wrote into them.",
+"ahmedmmordi's fix adds the missing definitions and guards the query builder (6 files). I reviewed it and merged it.",
+"A metrics exporter should not crash on a query definition."
+],
+"pgmoneta#1900": [
+"The Nagios endpoint sent HTTP chunk framing over a raw TCP connection, so Nagios read a hex size line instead of the status. The title also lists a NULL crash and a missing port binding.",
+"Kartikjarali010's fix removes the framing and fixes the other two (6 files). I reviewed it and merged it.",
+"Monitoring can now read the health status correctly."
+],
+"pgexporter#698": [
+"Cached metrics were replayed as a malformed HTTP response, and an overflowed cache entry could still be marked valid.",
+"Mohamed-Alkafory's fix caches only the metrics body, rebuilds the framing on cache hits and rejects overflowed entries. I reviewed it and merged it.",
+"Prometheus needs a well-formed response every scrape, cached or not."
+],
+"pgexporter#697": [
+"PostgreSQL 19 adds a wal_fpi_bytes figure to pg_stat_wal that pgexporter did not collect.",
+"Mohamed-Alkafory added the metric and its documentation (4 files). I reviewed it and merged it.",
+"Keeps pgexporter current with PostgreSQL 19."
 ]
 }
